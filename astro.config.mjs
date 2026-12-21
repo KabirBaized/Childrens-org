@@ -5,8 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://Crobbet.github.io',
-  base: '/curly-waffle',
+  site: 'https://KabirBaized.github.io',
+  base: '/Childrens-org',
   vite: {
     plugins: [tailwindcss()]
   }
