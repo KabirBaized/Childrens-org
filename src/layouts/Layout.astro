@@ -1,0 +1,26 @@
+---
+const orgName = "Children &s Oraganization";
+const base = import.meta.env.BASE_URL;
+
+import LogoCard from "../components/LogoCard.astro";
+---
+
+<!doctype html>
+<html lang="bn">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{orgName}</title>
+    </head>
+    <body class="min-h-screen bg-[#F0F7FF] text-[#0F172A] flex flex-col justify-between antialiased selection:bg-[#DBEAFE] selection:text-[#1D4ED8]">
+        <div class="m-4">
+            <LogoCard />
+        </div>
+
+        <slot />
+        <!-- Minimal Footer -->
+        <footer class="w-full max-w-4xl mx-auto px-6 py-6 text-center text-sm text-[#475569] border-t border-[#1D4ED8]/15">
+            © ২০২৬ {orgName}
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,48 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import ImpactStats from "../components/ImpactStats.astro";
+import Activities from "../components/Activities.astro";
+import Stories from "../components/Stories.astro";
+import ContactUs from "../components/ContactUs.astro";
+import FoundersHero from "../components/Founders-Hero.astro";
+
+import Founder from "../assets/founder.jpg";
+import ChiefAdvicer from "../assets/chief-advisor.jpg";
+import advisor from "../assets/advisor.png";
+
+const founders = [
+    {
+        name: "Baized Kabir",
+        description:
+            "প্রতিষ্ঠানের সূচনালগ্ন থেকে সমাজসেবা ও শিক্ষা কার্যক্রমের মূল পরিকল্পনা এবং মাঠপর্যায়ের সমন্বয়ের দায়িত্ব পালন করে আসছেন। স্থানীয় পরিবার ও শিশুদের কল্যাণে বিভিন্ন প্রকল্প পরিচালনা, তহবিল সংগ্রহ এবং কমিউনিটি অংশীদারিত্ব গঠনে গুরুত্বপূর্ণ ভূমিকা রেখেছেন।",
+        image: Founder,
+    },
+    {
+        name: "Rais Hasan Sarawer",
+        description:
+            "Cheaf Adviser in Children &s Organization and Ambassador of BD to Bahrain",
+        image: ChiefAdvicer,
+    },
+    {
+        name: "Adviser on Religious Affairs",
+        description:
+            "দীর্ঘমেয়াদি উন্নয়ন কৌশল, স্বচ্ছতা ও প্রশাসনিক তদারকির মাধ্যমে প্রতিষ্ঠানটিকে আরও সুসংগঠিত করার কাজে যুক্ত আছেন।",
+        image: advisor,
+    },
+];
+
+import "../styles/global.css";
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<Layout>
+    <Hero />
+    <ImpactStats />
+
+    <Activities />
+    <Stories />
+    <FoundersHero founders={founders} intervalMs={2500} />
+    <ContactUs />
+</Layout>

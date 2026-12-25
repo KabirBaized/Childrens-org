@@ -1,0 +1,122 @@
+---
+import { Image } from "astro:assets";
+import logoImage from "../assets/children-and-s-organization-logo.jpeg"; // Update path as needed
+
+interface Props {
+    variant?: "full" | "compact" | "nav";
+    className?: string;
+    size?: "sm" | "md" | "lg" | "xl";
+}
+
+const { variant = "full", className = "", size = "lg" } = Astro.props;
+
+// Dimension mapping
+const sizeClasses = {
+    sm: "w-16 h-16 md:w-20 md:h-20",
+    md: "w-28 h-28 md:w-36 md:h-36",
+    lg: "w-48 h-48 md:w-64 md:h-64",
+    xl: "w-64 h-64 md:w-80 md:h-80",
+};
+
+// Organization core pillars
+const pillars = [
+    "Climate",
+    "Health",
+    "Information",
+    "Learning",
+    "Development",
+    "Religion",
+    "Nation",
+    "Science",
+];
+---
+
+{variant === "full" && (
+    <div
+        class={`max-w-2xl mx-auto overflow-hidden rounded-3xl border border-sky-100 bg-white/80 p-6 md:p-8 shadow-xl shadow-sky-100/50 backdrop-blur-md transition-all duration-300 hover:shadow-2xl hover:shadow-sky-200/60 ${className}`}
+    >
+        <div class="flex flex-col items-center text-center">
+            {/* Decorative Outer Glow & Badge Wrapper */}
+            <div class="relative group mb-6">
+                <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-sky-400 via-emerald-400 to-amber-300 opacity-40 blur-lg transition duration-1000 group-hover:opacity-60 group-hover:duration-200"></div>
+                <div
+                    class={`relative rounded-full bg-white p-1.5 shadow-lg border border-sky-100 transition-transform duration-500 group-hover:scale-[1.03] ${sizeClasses[size]}`}
+                >
+                    <Image
+                        src={logoImage}
+                        alt="Children & S Organization Logo - Climate, Health, Information, Learning, Development, Religion, Nation, Science"
+                        class="rounded-full w-full h-full object-cover"
+                        width={512}
+                        height={512}
+                        loading="eager"
+                    />
+                </div>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-sky-800 via-blue-900 to-emerald-800 bg-clip-text text-transparent">
+                CHILDREN &S ORGANIZATION
+            </h2>
+            <p class="mt-2 text-sm text-slate-500 max-w-lg leading-relaxed">
+                Empowering future generations through knowledge, sustainability,
+                well-being, and community development.
+            </p>
+
+            {/* Pill Badges / Core Pillars */}
+            <div class="mt-6 flex flex-wrap justify-center gap-2 max-w-xl">
+                {pillars.map((pillar) => (
+                    <span class="px-3 py-1.5 text-xs font-medium bg-slate-50 text-slate-700 rounded-full border border-slate-100 hover:border-sky-300 hover:bg-sky-50/50 hover:text-sky-800 transition-all cursor-default">
+                        {pillar}
+                    </span>
+                ))}
+            </div>
+        </div>
+    </div>
+)}
+
+{variant === "compact" && (
+    <div
+        class={`flex items-center gap-4 p-4 rounded-2xl border border-sky-50 bg-white shadow-sm hover:shadow-md transition ${className}`}
+    >
+        <div class="relative shrink-0 w-16 h-16 rounded-full border border-sky-100 overflow-hidden shadow-inner">
+            <Image
+                src={logoImage}
+                alt="Children & S Organization Logo"
+                class="w-full h-full object-cover"
+                width={128}
+                height={128}
+            />
+        </div>
+        <div>
+            <h3 class="font-bold text-slate-800 leading-tight">
+                CHILDREN &S ORGANIZATION
+            </h3>
+            <p class="text-xs text-sky-600 font-medium">
+                Climate • Health • Learning • Development
+            </p>
+        </div>
+    </div>
+)}
+
+{variant === "nav" && (
+    <a
+        href="/"
+        class={`inline-flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-sky-500 rounded-lg p-1 ${className}`}
+    >
+        <div class="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden border border-sky-200 shadow-sm transition-transform group-hover:scale-105">
+            <Image
+                src={logoImage}
+                alt="Children & S Organization Logo"
+                class="w-full h-full object-cover"
+                width={96}
+                height={96}
+            />
+        </div>
+        <div class="hidden sm:block text-left">
+            <div class="text-sm font-black text-slate-800 tracking-tight leading-none group-hover:text-sky-800 transition-colors">
+                CHILDREN &S
+            </div>
+            <div class="text-[10px] font-bold text-sky-600 uppercase tracking-widest mt-0.5">
+                ORGANIZATION
+            </div>
+        </div>
+    </a>
+)}
