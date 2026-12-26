@@ -1,0 +1,182 @@
+---
+import "../styles/global.css";
+
+export interface ArticleItem {
+    title: string;
+    description: string;
+    /** Path relative to BASE_URL, e.g. "blog/my-post" or "/blog/my-post" */
+    path: string;
+    publishDate: string;
+    category: string;
+    readingTime?: string;
+    author: string;
+    tags?: string[];
+    lang?: "bn" | "en";
+    heroImage?: string;
+}
+
+interface Props {
+    articles?: ArticleItem[];
+    heading?: string;
+    subheading?: string;
+    lang?: "bn" | "en";
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+export const ARTICLES: readonly ArticleItem[] = [
+    {
+        title: "রোকেয়া ও ছোট্ট মীমের গল্প",
+        description:
+            "একটি শিশুর সুস্থভাবে বেড়ে ওঠার পেছনে সবচেয়ে বড় ভূমিকা থাকে পরিবারের। আর সেই পরিবারের অন্যতম গুরুত্বপূর্ণ স্তম্ভ হলেন মা। কিন্তু আমাদের দেশের প্রত্যন্ত অঞ্চলের অনেক পরিবারই এখনও প্রয়োজনীয় স্বাস্থ্যসেবা ও সঠিক তথ্য থেকে বঞ্চিত।",
+        path: `/blogs/blog1`,
+        publishDate: "2026-12-26",
+        category: "মা ও শিশুর স্বাস্থ্য",
+        readingTime: "৪ মিনিট পঠন",
+        author: "Baized Kabir",
+        tags: ["Astro", "বাংলা", "Tailwind"],
+        lang: "bn",
+    },
+    {
+        title: "Static Hosting Workflows on GitHub Pages",
+        description:
+            "Practical patterns for base paths, asset prefixes, and zero-overhead static deployments.",
+        path: "/blog/github-pages-workflows",
+        publishDate: "2026-12-18",
+        category: "Engineering",
+        readingTime: "6 min read",
+        author: "Alex Rivera",
+        tags: ["Astro", "GitHub Pages", "Static"],
+        lang: "en",
+    },
+    {
+        title: "যুক্তবর্ণ ও টাইপোগ্রাফির ভারসাম্য",
+        description:
+            "হালকা নীল পটভূমিতে বাংলা ফন্টের লাইন-হাইট, কনট্রাস্ট এবং ওজন কীভাবে ঠিক রাখা যায়।",
+        path: "/blog/bangla-typography-balance",
+        publishDate: "2026-12-05",
+        category: "ডিজাইন",
+        readingTime: "৫ মিনিট পঠন",
+        author: "নাদিয়া ইসলাম",
+        tags: ["Typography", "বাংলা", "UI"],
+        lang: "bn",
+    },
+] as const;
+
+const {
+    articles = [...ARTICLES],
+    heading,
+    subheading,
+    lang = "bn",
+} = Astro.props;
+
+const toHref = (path: string) => {
+    const cleanPath = path.replace(/^\/+/, "");
+    return `${base}/${cleanPath}`;
+};
+
+const formatDate = (iso: string, itemLang: "bn" | "en") =>
+    new Intl.DateTimeFormat(itemLang === "bn" ? "bn-BD" : "en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+    }).format(new Date(iso));
+---
+
+<section
+    lang={lang}
+    class="relative overflow-x-clip bg-gradient-to-b from-sky-50 via-blue-50/70 to-indigo-50/60 px-5 py-14 text-slate-900 sm:px-8"
+>
+    <div class="mx-auto max-w-5xl">
+        {(heading || subheading) && (
+            <header class="mb-10">
+                {heading && (
+                    <h2 class="bg-gradient-to-r from-blue-950 via-blue-700 to-sky-600 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-4xl">
+                        {heading}
+                    </h2>
+                )}
+                {subheading && (
+                    <p class="mt-2.5 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
+                        {subheading}
+                    </p>
+                )}
+            </header>
+        )}
+
+        <ul class="grid gap-5 md:grid-cols-2">
+            {articles.map((article) => {
+                const itemLang = article.lang ?? lang;
+                const href = toHref(article.path);
+
+                return (
+                    <li lang={itemLang} class="group">
+                        <a
+                            href={href}
+                            class="flex h-full flex-col justify-between rounded-2xl border border-blue-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500 hover:shadow-md hover:shadow-blue-900/10"
+                        >
+                            <div>
+                                <div class="mb-4 flex items-center justify-between gap-3">
+                                    <span class="rounded-full bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 px-3 py-0.5 text-xs font-bold text-white">
+                                        {article.category}
+                                    </span>
+                                    <time
+                                        datetime={article.publishDate}
+                                        class="text-xs font-semibold text-blue-800/75"
+                                    >
+                                        {formatDate(
+                                            article.publishDate,
+                                            itemLang,
+                                        )}
+                                    </time>
+                                </div>
+
+                                <h3 class="text-xl leading-snug font-bold text-blue-950 transition-colors group-hover:text-blue-600">
+                                    {article.title}
+                                </h3>
+
+                                <p class="mt-2.5 text-sm leading-relaxed text-slate-700">
+                                    {article.description}
+                                </p>
+                            </div>
+
+                            <div class="mt-6 border-t border-blue-100 pt-4">
+                                <div class="flex items-center justify-between text-xs font-semibold text-blue-700">
+                                    <span>{article.author}</span>
+                                    <span class="inline-flex items-center gap-1 transition-transform group-hover:translate-x-0.5">
+                                        {article.readingTime ??
+                                            (itemLang === "bn"
+                                                ? "পড়ুন"
+                                                : "Read")}
+                                        <span aria-hidden="true">→</span>
+                                    </span>
+                                </div>
+
+                                {article.tags && article.tags.length > 0 && (
+                                    <div class="mt-3 flex flex-wrap gap-1.5">
+                                        {article.tags.map((tag) => (
+                                            <span class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
+                                                #{tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </a>
+                    </li>
+                );
+            })}
+        </ul>
+    </div>
+</section>
+
+<style is:global>
+    section[lang="bn"],
+    section[lang="bn"] li[lang="bn"] {
+        font-family:
+            "Hind Siliguri",
+            "Noto Sans Bengali",
+            system-ui,
+            -apple-system,
+            sans-serif;
+    }
+</style>
