@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import VideoPlayer from "./VideoPlayer.astro";
 
 export interface ArticleItem {
     title: string;
@@ -80,6 +81,7 @@ const formatDate = (iso: string, itemLang: "bn" | "en") =>
         )}
 
         <ul class="grid gap-5 md:grid-cols-2">
+            <VideoPlayer lang="bn" title="NO CHILD BELONGS HERE" caption="" />
             {articles.map((article) => {
                 const itemLang = article.lang ?? lang;
                 const href = toHref(article.path);
@@ -88,7 +90,7 @@ const formatDate = (iso: string, itemLang: "bn" | "en") =>
                     <li lang={itemLang} class="group">
                         <a
                             href={href}
-                            class="flex h-full flex-col justify-between rounded-2xl border border-blue-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500 hover:shadow-md hover:shadow-blue-900/10"
+                            class="flex h-full max-h-80 flex-col justify-between rounded-2xl border border-blue-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500 hover:shadow-md hover:shadow-blue-900/10"
                         >
                             <div>
                                 <div class="mb-4 flex items-center justify-between gap-3">

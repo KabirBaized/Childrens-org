@@ -1,0 +1,81 @@
+---
+import vedSrc from "../assets/ved.mp4";
+
+interface Props {
+    title?: string;
+    caption?: string;
+    poster?: string;
+    lang?: "bn" | "en";
+    orientation?: "landscape" | "portrait";
+    autoplay?: boolean;
+    loop?: boolean;
+    muted?: boolean;
+    controls?: boolean;
+    className?: string;
+}
+
+const {
+    title,
+    caption,
+    poster,
+    lang = "bn",
+    orientation = "portrait",
+    autoplay = false,
+    loop = false,
+    muted = false,
+    controls = true,
+    className = "",
+} = Astro.props;
+
+const effectiveMuted = autoplay ? true : muted;
+const isPortrait = orientation === "portrait";
+---
+
+<figure
+    lang={lang}
+    class={`mx-auto overflow-hidden rounded-3xl border border-blue-200/90 bg-white p-2 shadow-md shadow-blue-900/5 ${
+        isPortrait ? "max-w-[340px] sm:max-w-[380px]" : "max-w-4xl"
+    } ${className}`}
+>
+    <div class="relative overflow-hidden rounded-[20px] bg-slate-950">
+        <video
+            src={vedSrc}
+            poster={poster}
+            controls={controls}
+            autoplay={autoplay}
+            loop={loop}
+            muted={effectiveMuted}
+            playsinline
+            preload="metadata"
+            aria-label={
+                title ?? (lang === "bn" ? "ভিডিও প্লেয়ার" : "Video player")
+            }
+            class={`w-full object-cover ${isPortrait ? "aspect-[9/16]" : "aspect-video"}`}
+        >
+            <source src={vedSrc} type="video/mp4" />
+            {lang === "bn"
+                ? "আপনার ব্রাউজার এই ভিডিও প্লে করতে পারছে না।"
+                : "Your browser does not support the video tag."}
+        </video>
+    </div>
+
+    {(title || caption) && (
+        <figcaption class="px-3 pt-3 pb-1.5 text-sm text-slate-700">
+            {title && <p class="font-bold text-blue-950">{title}</p>}
+            {caption && (
+                <p class="mt-0.5 leading-relaxed text-slate-600">{caption}</p>
+            )}
+        </figcaption>
+    )}
+</figure>
+
+<style is:global>
+    figure[lang="bn"] figcaption {
+        font-family:
+            "Hind Siliguri",
+            "Noto Sans Bengali",
+            system-ui,
+            -apple-system,
+            sans-serif;
+    }
+</style>
