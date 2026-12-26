@@ -1,0 +1,438 @@
+---
+interface Props {
+    title: string;
+    description: string;
+    publishDate: Date | string;
+    updatedDate?: Date | string;
+    author: {
+        name: string;
+        role?: string;
+        avatar?: string;
+    };
+    category: string;
+    tags?: string[];
+    readingTime?: string;
+    heroImage?: string;
+    heroAlt?: string;
+    lang?: "en" | "bn";
+    basePath?: string;
+}
+
+const {
+    title,
+    description,
+    publishDate,
+    updatedDate,
+    author,
+    category,
+    tags = [],
+    readingTime = "5 min read",
+    heroImage,
+    heroAlt = title,
+    lang = "bn",
+    basePath = "",
+} = Astro.props;
+
+const locale = lang === "bn" ? "bn-BD" : "en-US";
+const cleanBase = basePath.replace(/\/$/, "");
+const publishIso = new Date(publishDate).toISOString();
+
+const dateFormatter = new Intl.DateTimeFormat(locale, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+});
+
+const formattedPublishDate = dateFormatter.format(new Date(publishDate));
+const formattedUpdatedDate = updatedDate
+    ? dateFormatter.format(new Date(updatedDate))
+    : null;
+---
+
+<slot name="head" />
+
+<article
+    lang={lang}
+    class="relative min-h-screen overflow-x-clip bg-gradient-to-b from-sky-50 via-blue-50/70 to-indigo-50/60 text-slate-900 selection:bg-blue-600 selection:text-white"
+>
+    <!-- Lighter GPU glow layers (no backdrop-blur stacking over prose) -->
+    <div
+        aria-hidden="true"
+        class="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+    >
+        <div class="absolute -top-36 -left-32 h-[380px] w-[380px] rounded-full bg-sky-300/35 blur-[80px] will-change-transform"></div>
+        <div class="absolute top-1/4 -right-32 h-[340px] w-[340px] rounded-full bg-blue-400/25 blur-[85px] will-change-transform"></div>
+        <div class="absolute bottom-10 left-1/4 h-[320px] w-[320px] rounded-full bg-indigo-300/25 blur-[90px] will-change-transform"></div>
+    </div>
+
+    <!-- Compositor-driven Reading Progress Bar -->
+    <div
+        aria-hidden="true"
+        class="fixed top-0 left-0 z-50 h-1.5 w-full bg-blue-100/90"
+    >
+        <div
+            id="reading-progress"
+            class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 will-change-transform"
+        ></div>
+    </div>
+
+    <div class="mx-auto max-w-4xl px-5 pt-14 pb-24 sm:px-8 lg:px-10">
+        <!-- Top Navigation / Back Link -->
+        <nav class="mb-10 flex flex-wrap items-center justify-between gap-3">
+            <a
+                href={`${cleanBase}/blog`}
+                class="group inline-flex items-center gap-2 rounded-full border border-blue-300/80 bg-white px-4 py-1.5 text-sm font-semibold text-blue-700 shadow-sm transition-colors hover:border-blue-500 hover:bg-blue-600 hover:text-white"
+            >
+                <svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-4 w-4 transition-transform group-hover:-translate-x-1"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M15 19l-7-7 7-7"
+                    />
+                </svg>
+                {lang === "bn" ? "সব লেখা" : "Back to Articles"}
+            </a>
+
+            <span class="rounded-full bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 px-4 py-1 text-xs font-bold tracking-wider text-white uppercase shadow-sm">
+                {category}
+            </span>
+        </nav>
+
+        <!-- Article Header -->
+        <header class="mb-10">
+            <h1 class="bg-gradient-to-r from-blue-950 via-blue-700 to-sky-600 bg-clip-text text-3xl leading-[1.25] font-extrabold tracking-tight text-transparent sm:text-5xl md:text-[3.25rem]">
+                {title}
+            </h1>
+
+            <p class="mt-5 text-lg leading-[1.75] text-slate-700 sm:text-xl">
+                {description}
+            </p>
+
+            <!-- Author & Metadata Bar -->
+            <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-blue-200/90 bg-white/95 p-4 shadow-sm">
+                <div class="flex items-center gap-3.5">
+                    {author.avatar ? (
+                        <img
+                            src={author.avatar}
+                            alt={author.name}
+                            width="48"
+                            height="48"
+                            loading="lazy"
+                            decoding="async"
+                            class="h-12 w-12 rounded-full border-2 border-blue-500 object-cover"
+                        />
+                    ) : (
+                        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 text-lg font-bold text-white">
+                            {author.name.charAt(0).toUpperCase()}
+                        </div>
+                    )}
+                    <div>
+                        <p class="font-bold text-slate-900">{author.name}</p>
+                        {author.role && (
+                            <p class="text-xs font-semibold text-blue-600">
+                                {author.role}
+                            </p>
+                        )}
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 text-sm font-medium text-blue-900/80">
+                    <time
+                        datetime={publishIso}
+                        class="inline-flex items-center gap-1.5"
+                    >
+                        <svg
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-4 w-4 text-blue-600"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                            />
+                        </svg>
+                        {formattedPublishDate}
+                    </time>
+                    <span aria-hidden="true" class="text-blue-300">
+                        •
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <svg
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-4 w-4 text-sky-600"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                            />
+                        </svg>
+                        {readingTime}
+                    </span>
+                </div>
+            </div>
+
+            {formattedUpdatedDate && (
+                <p class="mt-3 text-xs font-medium text-blue-700/75">
+                    {lang === "bn"
+                        ? `সর্বশেষ হালনাগাদ: ${formattedUpdatedDate}`
+                        : `Last updated on ${formattedUpdatedDate}`}
+                </p>
+            )}
+        </header>
+
+        <!-- Optional Hero Image (LCP candidate) -->
+        {heroImage && (
+            <figure class="mb-12">
+                <div class="overflow-hidden rounded-3xl border border-blue-200 bg-white p-2 shadow-md shadow-blue-900/5">
+                    <img
+                        src={heroImage}
+                        alt={heroAlt}
+                        width="1200"
+                        height="675"
+                        loading="eager"
+                        decoding="async"
+                        fetchpriority="high"
+                        class="aspect-video w-full rounded-[20px] object-cover"
+                    />
+                </div>
+            </figure>
+        )}
+
+        <!-- Main Article Content Slot -->
+        <div
+            id="article-content"
+            class="article-body rounded-3xl border border-blue-200/90 bg-white p-6 shadow-md shadow-blue-900/5 sm:p-10 md:p-12"
+        >
+            <slot />
+        </div>
+
+        <!-- Tags Section -->
+        {tags.length > 0 && (
+            <footer class="mt-10 flex flex-wrap items-center gap-2.5 border-t border-blue-200 pt-8">
+                <span class="mr-1 text-sm font-bold text-blue-900">
+                    {lang === "bn" ? "ট্যাগসমূহ:" : "Tags:"}
+                </span>
+                {tags.map((tag) => (
+                    <a
+                        href={`${cleanBase}/tags/${encodeURIComponent(tag.trim().toLowerCase().replace(/\s+/g, "-"))}`}
+                        class="rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700 transition-colors hover:border-blue-500 hover:bg-blue-600 hover:text-white"
+                    >
+                        #{tag}
+                    </a>
+                ))}
+            </footer>
+        )}
+    </div>
+</article>
+
+<script>
+    function initReadingProgress() {
+        const progressBar = document.getElementById(
+            "reading-progress",
+        ) as HTMLElement | null;
+        const article = document.getElementById(
+            "article-content",
+        ) as HTMLElement | null;
+        if (!progressBar || !article) return;
+
+        let articleStart = 0;
+        let maxScroll = 1;
+        let rafId = 0;
+
+        const measure = () => {
+            const rect = article.getBoundingClientRect();
+            articleStart = rect.top + window.scrollY;
+            maxScroll = Math.max(
+                article.offsetHeight - window.innerHeight * 0.65,
+                1,
+            );
+            scheduleUpdate();
+        };
+
+        const render = () => {
+            rafId = 0;
+            const progress = Math.min(
+                Math.max((window.scrollY - articleStart + 120) / maxScroll, 0),
+                1,
+            );
+            progressBar.style.transform = `scaleX(${progress})`;
+        };
+
+        const scheduleUpdate = () => {
+            if (!rafId) {
+                rafId = window.requestAnimationFrame(render);
+            }
+        };
+
+        const resizeObserver = new ResizeObserver(measure);
+        resizeObserver.observe(article);
+
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", measure, { passive: true });
+        measure();
+
+        document.addEventListener(
+            "astro:before-swap",
+            () => {
+                resizeObserver.disconnect();
+                window.removeEventListener("scroll", scheduleUpdate);
+                window.removeEventListener("resize", measure);
+                if (rafId) window.cancelAnimationFrame(rafId);
+            },
+            { once: true },
+        );
+    }
+
+    initReadingProgress();
+    document.addEventListener("astro:page-load", initReadingProgress);
+</script>
+
+<style is:global>
+    article[lang="bn"],
+    article[lang="bn"] .article-body {
+        font-family:
+            "Hind Siliguri",
+            "Noto Sans Bengali",
+            system-ui,
+            -apple-system,
+            sans-serif;
+    }
+
+    .article-body {
+        contain: layout style;
+        line-height: 1.9;
+        font-size: 1.08rem;
+        color: #1e293b;
+        overflow-wrap: break-word;
+    }
+
+    .article-body h2 {
+        margin-top: 2.4rem;
+        margin-bottom: 1rem;
+        font-size: 1.65rem;
+        line-height: 1.35;
+        font-weight: 700;
+        background: linear-gradient(to right, #1d4ed8, #0284c7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+        padding-bottom: 0.45rem;
+    }
+
+    .article-body h3 {
+        margin-top: 1.9rem;
+        margin-bottom: 0.7rem;
+        font-size: 1.3rem;
+        line-height: 1.4;
+        font-weight: 700;
+        color: #1e3a8a;
+    }
+
+    .article-body p {
+        margin-bottom: 1.35rem;
+    }
+
+    .article-body a {
+        color: #1d4ed8;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: rgba(37, 99, 235, 0.4);
+        text-underline-offset: 4px;
+        transition:
+            color 0.15s ease,
+            text-decoration-color 0.15s ease;
+    }
+
+    .article-body a:hover {
+        color: #0284c7;
+        text-decoration-color: #0284c7;
+    }
+
+    .article-body blockquote {
+        margin: 2rem 0;
+        padding: 1.25rem 1.5rem;
+        border-left: 4px solid #2563eb;
+        border-radius: 0 1rem 1rem 0;
+        background: linear-gradient(
+            135deg,
+            rgba(224, 242, 254, 0.85),
+            rgba(219, 234, 254, 0.75)
+        );
+        color: #0f172a;
+        font-style: normal;
+    }
+
+    .article-body ul,
+    .article-body ol {
+        margin: 1.25rem 0 1.5rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+    }
+
+    .article-body ul {
+        list-style-type: disc;
+    }
+
+    .article-body ol {
+        list-style-type: decimal;
+    }
+
+    .article-body li::marker {
+        color: #2563eb;
+        font-weight: 700;
+    }
+
+    .article-body code:not(pre code) {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: #1d4ed8;
+        padding: 0.15rem 0.45rem;
+        border-radius: 0.375rem;
+        font-size: 0.9em;
+        font-family:
+            ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .article-body pre {
+        margin: 1.75rem 0;
+        padding: 1.25rem;
+        border-radius: 1rem;
+        background: #0f172a !important;
+        border: 1px solid #93c5fd;
+        overflow-x: auto;
+        content-visibility: auto;
+        contain-intrinsic-size: auto 240px;
+    }
+
+    .article-body img {
+        border-radius: 1rem;
+        margin: 2rem auto;
+        border: 1px solid #bfdbfe;
+        content-visibility: auto;
+    }
+
+    .article-body strong {
+        color: #0f172a;
+        font-weight: 700;
+    }
+</style>
