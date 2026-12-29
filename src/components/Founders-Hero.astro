@@ -16,6 +16,7 @@ interface Props {
     title?: string;
     founders?: Founder[];
     intervalMs?: number;
+    id?: string;
 }
 
 const ACCENTS: Record<
@@ -66,6 +67,7 @@ const ACCENTS: Record<
 const ACCENT_ORDER: FounderAccent[] = ["blue", "teal", "indigo", "amber"];
 
 const {
+    id = "founders",
     title = "Founders",
     intervalMs = 5000,
     founders = [
@@ -96,11 +98,19 @@ const slides = founders.map((founder, index) => {
     };
 });
 
+const slugify = (value: string) =>
+    value
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+
 const leadTheme = slides[0]?.theme ?? ACCENTS.blue;
 ---
 
 <section
-    class="w-full max-w-6xl mx-auto px-4 py-8 bg-sky-50/70 rounded-4xl"
+    id={id}
+    class="w-full max-w-6xl mx-auto px-4 py-8 bg-sky-50/70 rounded-4xl scroll-mt-4"
     aria-roledescription="carousel"
     aria-label={title}
     data-founders-hero
@@ -132,6 +142,7 @@ const leadTheme = slides[0]?.theme ?? ACCENTS.blue;
                     <article
                         class="w-full shrink-0 grid grid-cols-1 md:grid-cols-2 gap-6 p-6 md:p-8 items-center"
                         data-slide
+                        data-founder-slug={slugify(founder.name)}
                         data-accent={accentKey}
                     >
                         <!-- Left: Founder Image -->
@@ -255,6 +266,29 @@ const leadTheme = slides[0]?.theme ?? ACCENTS.blue;
         amber: "bg-amber-600",
     };
 
+    function normalizeSlug(value: string): string {
+        return value
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+    }
+
+    function findSlideIndex(
+        slides: NodeListOf<HTMLElement>,
+        founderSlug: string,
+    ): number {
+        const target = normalizeSlug(founderSlug);
+        if (!target) return -1;
+        return Array.from(slides).findIndex(
+            (slide) => slide.dataset.founderSlug === target,
+        );
+    }
+
+    function getTargetFounderFromUrl(): string | null {
+        return new URLSearchParams(window.location.search).get("founder");
+    }
+
     function initFoundersCarousels() {
         const reducedMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)",
@@ -283,9 +317,16 @@ const leadTheme = slides[0]?.theme ?? ACCENTS.blue;
                 let timer: number | null = null;
                 let pausedByUser = false;
 
-                const goTo = (index: number) => {
+                const goTo = (index: number, instant = false) => {
                     current = (index + total) % total;
+                    if (instant) {
+                        track.style.transition = "none";
+                    }
                     track.style.transform = `translateX(-${current * 100}%)`;
+                    if (instant) {
+                        void track.offsetHeight;
+                        track.style.transition = "";
+                    }
 
                     const activeAccent =
                         slides[current]?.dataset.accent ?? "blue";
@@ -337,6 +378,20 @@ const leadTheme = slides[0]?.theme ?? ACCENTS.blue;
                     });
                 });
 
+                root.addEventListener("founders:select", (event) => {
+                    const detail = (
+                        event as CustomEvent<{
+                            founder: string;
+                            instant?: boolean;
+                        }>
+                    ).detail;
+                    const idx = findSlideIndex(slides, detail?.founder ?? "");
+                    if (idx >= 0) {
+                        goTo(idx, Boolean(detail?.instant));
+                        start();
+                    }
+                });
+
                 root.addEventListener("mouseenter", stop);
                 root.addEventListener("mouseleave", start);
                 root.addEventListener("focusin", () => {
@@ -355,9 +410,98 @@ const leadTheme = slides[0]?.theme ?? ACCENTS.blue;
                     else start();
                 });
 
+                const initialFounder = getTargetFounderFromUrl();
+                if (initialFounder) {
+                    const idx = findSlideIndex(slides, initialFounder);
+                    if (idx >= 0) {
+                        goTo(idx, true);
+                    }
+                }
+
                 start();
             });
     }
+
+    document.addEventListener("click", (e) => {
+        if (
+            e.defaultPrevented ||
+            e.button !== 0 ||
+            e.metaKey ||
+            e.ctrlKey ||
+            e.shiftKey ||
+            e.altKey
+        ) {
+            return;
+        }
+        const link = (e.target as Element | null)?.closest<HTMLAnchorElement>(
+            "a[href]",
+        );
+        if (!link || (link.target && link.target !== "_self")) return;
+
+        let url: URL;
+        try {
+            url = new URL(link.href, window.location.href);
+        } catch {
+            return;
+        }
+
+        const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+        if (
+            url.origin !== window.location.origin ||
+            normalizePath(url.pathname) !==
+                normalizePath(window.location.pathname)
+        ) {
+            return;
+        }
+
+        const founder = url.searchParams.get("founder");
+        const hashId = url.hash ? url.hash.slice(1) : "";
+        if (!founder || !hashId) return;
+
+        const targetSection = document.getElementById(hashId);
+        if (!targetSection?.matches("[data-founders-hero]")) return;
+
+        const slideExists = Array.from(
+            targetSection.querySelectorAll<HTMLElement>("[data-slide]"),
+        ).some(
+            (slide) => slide.dataset.founderSlug === normalizeSlug(founder),
+        );
+        if (!slideExists) return;
+
+        e.preventDefault();
+        const nextUrl = url.pathname + url.search + url.hash;
+        const currentUrl =
+            window.location.pathname +
+            window.location.search +
+            window.location.hash;
+        if (nextUrl !== currentUrl) {
+            window.history.pushState(null, "", nextUrl);
+        }
+        targetSection.dispatchEvent(
+            new CustomEvent("founders:select", { detail: { founder } }),
+        );
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        ).matches;
+        targetSection.scrollIntoView({
+            behavior: reducedMotion ? "auto" : "smooth",
+            block: "start",
+        });
+    });
+
+    window.addEventListener("popstate", () => {
+        const founder = getTargetFounderFromUrl();
+        if (!founder) return;
+        document
+            .querySelectorAll<HTMLElement>("[data-founders-hero]")
+            .forEach((root) => {
+                root.dispatchEvent(
+                    new CustomEvent("founders:select", {
+                        detail: { founder, instant: true },
+                    }),
+                );
+            });
+    });
 
     document.addEventListener("astro:page-load", initFoundersCarousels);
     if (document.readyState !== "loading") {
