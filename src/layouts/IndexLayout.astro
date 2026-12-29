@@ -1,0 +1,113 @@
+---
+import { Image } from "astro:assets";
+
+export interface IndexItem {
+    title: string;
+    description: string;
+    banner?: ImageMetadata;
+    href?: string; // Optional link if you want cards to be clickable
+}
+
+export interface Props {
+    pageTitle: string;
+    items: IndexItem[];
+}
+
+const { pageTitle, items } = Astro.props;
+---
+
+<!doctype html>
+<html lang="bn">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{pageTitle}</title>
+        <!-- Roboto font for authentic Material look -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body class="bg-[#FEF7FF] text-[#1D1B20] font-['Roboto',sans-serif] min-h-screen antialiased">
+        <!-- Material 3 Top App Bar / Header -->
+        <header class="sticky top-0 z-10 bg-[#F3EDF7]/90 backdrop-blur-md border-b border-[#CAC4D0]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center">
+                <h1 class="text-2xl sm:text-3xl font-medium tracking-tight text-[#1D1B20]">
+                    {pageTitle}
+                </h1>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {items.map((item) => {
+                    const CardTag = item.href ? "a" : "article";
+                    return (
+                        <CardTag
+                            href={item.href}
+                            class:list={[
+                                "group flex flex-col bg-[#F7F2FA] rounded-3xl border border-[#E6E0E9] overflow-hidden",
+                                "transition-all duration-200 ease-in-out",
+                                "shadow-sm hover:shadow-md hover:bg-[#F3EDF7]",
+                                item.href &&
+                                    "cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#6750A4]",
+                            ]}
+                        >
+                            {/* Optional Banner Image */}
+                            {item.banner && (
+                                <div class="w-full h-48 overflow-hidden bg-[#E8DEF8]">
+                                    <Image
+                                        src={item.banner}
+                                        alt={item.title}
+                                        loading="lazy"
+                                        class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                    />
+                                </div>
+                            )}
+
+                            {/* Card Content */}
+                            <div class="p-6 flex flex-col flex-1">
+                                <h2 class="text-xl font-medium text-[#1D1B20] mb-2 leading-snug">
+                                    {item.title}
+                                </h2>
+                                <p class="text-sm text-[#49454F] leading-relaxed flex-1">
+                                    {item.description}
+                                </p>
+
+                                {/* Optional visual cue for clickable cards */}
+                                {item.href && (
+                                    <div class="mt-4 pt-2 flex items-center text-sm font-medium text-[#6750A4]">
+                                        Read more
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            <path d="M5 12h14" />
+                                            <path d="m12 5 7 7-7 7" />
+                                        </svg>
+                                    </div>
+                                )}
+                            </div>
+                        </CardTag>
+                    );
+                })}
+            </div>
+
+            {/* Empty State Fallback */}
+            {items.length === 0 && (
+                <div class="text-center py-16 text-[#49454F]">
+                    <p class="text-lg">No items to display yet.</p>
+                </div>
+            )}
+        </main>
+    </body>
+</html>
