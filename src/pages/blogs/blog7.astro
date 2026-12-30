@@ -1,0 +1,833 @@
+---
+// src/pages/badges.astro
+import badge1 from "../../assets/badge1.jpg";
+import badge2 from "../../assets/badge2.jpg";
+import badge3 from "../../assets/badge3.jpg";
+import badge4 from "../../assets/badge4.jpg";
+import "../../styles/global.css";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+interface BadgeItem {
+    id: number;
+    bnTitle: string;
+    enTitle: string;
+    description: string;
+    image: ImageMetadata;
+}
+
+interface BadgeCategory {
+    id: string;
+    index: string;
+    bnTitle: string;
+    enTitle: string;
+    summary: string;
+    badges: BadgeItem[];
+}
+
+const badgeGallery = [
+    {
+        src: badge1,
+        label: "Steel Finish I",
+        caption: "Brushed stainless engraving",
+    },
+    {
+        src: badge2,
+        label: "Steel Finish II",
+        caption: "Departmental emblem plate",
+    },
+    {
+        src: badge3,
+        label: "Steel Finish III",
+        caption: "Executive lapel profile",
+    },
+    {
+        src: badge4,
+        label: "Steel Finish IV",
+        caption: "Formal ceremonial crest",
+    },
+];
+
+const categories: BadgeCategory[] = [
+    {
+        id: "general",
+        index: "১",
+        bnTitle: "সাধারণ ও কার্যক্রমভিত্তিক সদস্যপদ",
+        enTitle: "General & Activity-Based Membership",
+        summary:
+            "এই শ্রেণির ব্যাজগুলো সংগঠনের সাধারণ সদস্য থেকে শুরু করে নির্দিষ্ট কার্যক্রমে যুক্ত সদস্যদের পরিচয় বহন করবে।",
+        badges: [
+            {
+                id: 1,
+                bnTitle: "সাধারণ সদস্য",
+                enTitle: "General Member",
+                description:
+                    "সংগঠনের সাধারণ সদস্যদের জন্য একটি সহজ ও মার্জিত ব্যাজ, যেখানে 'General Member' লেখা খোদাই করা হয়েছে।",
+                image: badge1,
+            },
+            {
+                id: 2,
+                bnTitle: "সক্রিয় সদস্য",
+                enTitle: "Active Member",
+                description:
+                    "সংগঠনের বিভিন্ন কার্যক্রম, সভা ও উদ্যোগে নিয়মিত এবং সক্রিয়ভাবে অংশগ্রহণকারী সদস্যদের জন্য এই ব্যাজ।",
+                image: badge2,
+            },
+            {
+                id: 3,
+                bnTitle: "জুনিয়র সদস্য",
+                enTitle: "Junior Member",
+                description:
+                    "সংগঠনের সঙ্গে নতুনভাবে যুক্ত হওয়া অপেক্ষাকৃত কম বয়সী সদস্যদের পরিচয়ের জন্য এই ব্যাজ।",
+                image: badge3,
+            },
+            {
+                id: 4,
+                bnTitle: "এক্সিকিউটিভ সদস্য",
+                enTitle: "Executive Member",
+                description:
+                    "সাংগঠনিক কার্যক্রম পরিচালনা, সিদ্ধান্ত গ্রহণ এবং বিভিন্ন গুরুত্বপূর্ণ দায়িত্ব পালনে যুক্ত সদস্যদের জন্য এই ব্যাজ।",
+                image: badge4,
+            },
+            {
+                id: 5,
+                bnTitle: "সিনিয়র সদস্য",
+                enTitle: "Senior Member",
+                description:
+                    "সংগঠনের অভিজ্ঞ সদস্য এবং দীর্ঘদিন ধরে গুরুত্বপূর্ণ অবদান রেখে আসা ব্যক্তিদের জন্য এই ব্যাজ।",
+                image: badge1,
+            },
+            {
+                id: 6,
+                bnTitle: "প্রজেক্ট সদস্য",
+                enTitle: "Project Member",
+                description:
+                    "সংগঠনের নির্দিষ্ট কোনো প্রকল্প বা কর্মসূচির সঙ্গে সম্পৃক্ত সদস্যদের পরিচয়ের জন্য এই ব্যাজ।",
+                image: badge2,
+            },
+            {
+                id: 7,
+                bnTitle: "লিড ভলান্টিয়ার",
+                enTitle: "Lead Volunteer",
+                description:
+                    "স্বেচ্ছাসেবী কার্যক্রম পরিচালনা ও অন্যান্য স্বেচ্ছাসেবীদের সমন্বয়ের দায়িত্বে থাকা সদস্যদের জন্য এই ব্যাজ।",
+                image: badge3,
+            },
+        ],
+    },
+    {
+        id: "departmental",
+        index: "২",
+        bnTitle: "বিভাগীয় ও বিষয়ভিত্তিক সদস্যপদ",
+        enTitle: "Departmental & Thematic Membership",
+        summary:
+            "সংগঠনের বিভিন্ন বিশেষায়িত বিভাগে কাজ করা সদস্যদের নিজ নিজ কাজের ক্ষেত্র অনুযায়ী আলাদা পরিচয় প্রদানের জন্য এই ব্যাজগুলো তৈরি করা হয়েছে।",
+        badges: [
+            {
+                id: 8,
+                bnTitle: "ক্লাইমেট অ্যান্ড এনভায়রনমেন্ট সদস্য",
+                enTitle: "Climate & Environment Member",
+                description:
+                    "জলবায়ু পরিবর্তন মোকাবিলা, পরিবেশ সংরক্ষণ, বৃক্ষরোপণ ও পরিবেশ সচেতনতামূলক কার্যক্রমে যুক্ত সদস্যদের জন্য।",
+                image: badge2,
+            },
+            {
+                id: 9,
+                bnTitle: "মেন্টাল হেলথ অ্যান্ড ওয়েলনেস সদস্য",
+                enTitle: "Mental Health & Wellness Member",
+                description:
+                    "মানসিক স্বাস্থ্য সচেতনতা, মানসিক সুস্থতা এবং এ-সংক্রান্ত বিভিন্ন উদ্যোগে কাজ করা সদস্যদের জন্য।",
+                image: badge4,
+            },
+            {
+                id: 10,
+                bnTitle: "ইনফরমেশন অ্যান্ড টেকনোলজি সদস্য",
+                enTitle: "Information and Technology Member",
+                description:
+                    "সংগঠনের প্রযুক্তিগত উন্নয়ন, তথ্য ব্যবস্থাপনা এবং আইটি-সংক্রান্ত কার্যক্রমে যুক্ত সদস্যদের জন্য।",
+                image: badge1,
+            },
+            {
+                id: 11,
+                bnTitle: "ডেভেলপমেন্ট সদস্য",
+                enTitle: "Development Member",
+                description:
+                    "সংগঠনের সামগ্রিক উন্নয়ন, পরিকল্পনা বাস্তবায়ন এবং সাংগঠনিক অগ্রগতিতে কাজ করা সদস্যদের জন্য।",
+                image: badge3,
+            },
+            {
+                id: 12,
+                bnTitle: "রিলিজিয়ন অ্যান্ড এথিক্স সদস্য",
+                enTitle: "Religion and Ethics Member",
+                description:
+                    "ধর্মীয় মূল্যবোধ, নৈতিক শিক্ষা এবং নৈতিক সচেতনতামূলক কার্যক্রমে যুক্ত সদস্যদের জন্য।",
+                image: badge2,
+            },
+            {
+                id: 13,
+                bnTitle: "নেশন অ্যান্ড সোশ্যাল অ্যাফেয়ার্স সদস্য",
+                enTitle: "Nation and Social Affairs Member",
+                description:
+                    "জাতীয় ও সামাজিক উন্নয়ন, নাগরিক সচেতনতা এবং সামাজিক সমস্যা নিয়ে কাজ করা সদস্যদের জন্য।",
+                image: badge4,
+            },
+            {
+                id: 14,
+                bnTitle: "সায়েন্স অ্যান্ড ইনোভেশন সদস্য",
+                enTitle: "Science and Innovation Member",
+                description:
+                    "বিজ্ঞানচর্চা, গবেষণা, প্রযুক্তিগত উদ্ভাবন এবং সৃজনশীল বৈজ্ঞানিক উদ্যোগে যুক্ত সদস্যদের জন্য।",
+                image: badge1,
+            },
+        ],
+    },
+    {
+        id: "leadership",
+        index: "৩",
+        bnTitle: "কেন্দ্রীয় নেতৃত্ব ও প্রশাসনিক পদ",
+        enTitle: "Central Leadership & Administrative Roles",
+        summary:
+            "সংগঠনের নীতিনির্ধারণ, পরিচালনা, প্রশাসনিক ব্যবস্থাপনা এবং আর্থিক কার্যক্রমের সঙ্গে যুক্ত গুরুত্বপূর্ণ পদাধিকারীদের জন্য এই ব্যাজগুলো নির্ধারণ করা হয়েছে।",
+        badges: [
+            {
+                id: 15,
+                bnTitle: "ফাউন্ডার অ্যান্ড সিইও",
+                enTitle: "Founder & CEO",
+                description:
+                    "সংগঠনের প্রতিষ্ঠাতা এবং প্রধান নির্বাহী কর্মকর্তার জন্য বিশেষভাবে নির্ধারিত ব্যাজ।",
+                image: badge4,
+            },
+            {
+                id: 16,
+                bnTitle: "প্রেসিডেন্ট",
+                enTitle: "President",
+                description:
+                    "সংগঠনের সভাপতি এবং সর্বোচ্চ পর্যায়ের সাংগঠনিক নেতৃত্বের দায়িত্বে থাকা ব্যক্তির জন্য।",
+                image: badge3,
+            },
+            {
+                id: 17,
+                bnTitle: "ভাইস প্রেসিডেন্ট",
+                enTitle: "Vice President",
+                description:
+                    "সভাপতিকে সাংগঠনিক কার্যক্রম পরিচালনায় সহায়তা এবং প্রয়োজনে সভাপতির দায়িত্ব পালনের জন্য নিযুক্ত ব্যক্তির জন্য।",
+                image: badge3,
+            },
+            {
+                id: 18,
+                bnTitle: "জেনারেল সেক্রেটারি",
+                enTitle: "General Secretary",
+                description:
+                    "সংগঠনের প্রশাসনিক কার্যক্রম, যোগাযোগ, সভা পরিচালনা এবং সাংগঠনিক সিদ্ধান্ত বাস্তবায়নের দায়িত্বে থাকা সাধারণ সম্পাদকের জন্য।",
+                image: badge2,
+            },
+            {
+                id: 19,
+                bnTitle: "জয়েন্ট সেক্রেটারি",
+                enTitle: "Joint Secretary",
+                description:
+                    "সাধারণ সম্পাদককে বিভিন্ন প্রশাসনিক ও সাংগঠনিক কার্যক্রমে সহায়তা করার দায়িত্বে থাকা যুগ্ম সম্পাদকের জন্য।",
+                image: badge2,
+            },
+            {
+                id: 20,
+                bnTitle: "ট্রেজারার",
+                enTitle: "Treasurer",
+                description:
+                    "সংগঠনের আর্থিক ব্যবস্থাপনা, আয়-ব্যয়ের হিসাব সংরক্ষণ এবং আর্থিক স্বচ্ছতা নিশ্চিত করার দায়িত্বে থাকা কোষাধ্যক্ষের জন্য।",
+                image: badge1,
+            },
+            {
+                id: 21,
+                bnTitle: "অর্গানাইজিং সেক্রেটারি",
+                enTitle: "Organizing Secretary",
+                description:
+                    "সংগঠনের বিভিন্ন অনুষ্ঠান, সভা, কর্মসূচি এবং সাংগঠনিক আয়োজন পরিকল্পনা ও বাস্তবায়নের দায়িত্বে থাকা ব্যক্তির জন্য।",
+                image: badge4,
+            },
+        ],
+    },
+    {
+        id: "heads",
+        index: "৪",
+        bnTitle: "বিভাগীয় প্রধানদের ব্যাজ",
+        enTitle: "Department Heads",
+        summary:
+            "সংগঠনের বিভিন্ন বিভাগের কার্যক্রম পরিচালনা, সদস্যদের সমন্বয় এবং বিভাগীয় লক্ষ্য বাস্তবায়নের দায়িত্বে থাকা প্রধানদের জন্য পৃথক ব্যাজ রাখা হয়েছে।",
+        badges: [
+            {
+                id: 22,
+                bnTitle: "হেড অফ ক্লাইমেট ডিপার্টমেন্ট",
+                enTitle: "Head of Climate Department",
+                description: "জলবায়ু ও পরিবেশবিষয়ক বিভাগের প্রধানের জন্য।",
+                image: badge3,
+            },
+            {
+                id: 23,
+                bnTitle: "হেড অফ মেন্টাল হেলথ",
+                enTitle: "Head of Mental Health",
+                description: "মানসিক স্বাস্থ্য ও সুস্থতাবিষয়ক বিভাগের প্রধানের জন্য।",
+                image: badge4,
+            },
+            {
+                id: 24,
+                bnTitle: "হেড অফ আইটি ডিপার্টমেন্ট",
+                enTitle: "Head of IT Department",
+                description: "সংগঠনের তথ্যপ্রযুক্তি বিভাগের প্রধানের জন্য।",
+                image: badge1,
+            },
+            {
+                id: 25,
+                bnTitle: "হেড অফ এডুকেশন ডিপার্টমেন্ট",
+                enTitle: "Head of Education Department",
+                description:
+                    "শিক্ষা ও শিক্ষামূলক কার্যক্রম পরিচালনাকারী বিভাগের প্রধানের জন্য।",
+                image: badge2,
+            },
+            {
+                id: 26,
+                bnTitle: "হেড অফ ডেভেলপমেন্ট ডিপার্টমেন্ট",
+                enTitle: "Head of Development Department",
+                description: "সংগঠনের উন্নয়ন ও অগ্রগতিবিষয়ক বিভাগের প্রধানের জন্য।",
+                image: badge3,
+            },
+            {
+                id: 27,
+                bnTitle: "হেড অফ রিলিজিয়ন ডিপার্টমেন্ট",
+                enTitle: "Head of Religion Department",
+                description:
+                    "ধর্মীয় ও মূল্যবোধভিত্তিক কার্যক্রম পরিচালনাকারী বিভাগের প্রধানের জন্য।",
+                image: badge4,
+            },
+            {
+                id: 28,
+                bnTitle: "হেড অফ নেশন ডিপার্টমেন্ট",
+                enTitle: "Head of Nation Department",
+                description: "জাতীয় ও সামাজিক বিষয়ক বিভাগের প্রধানের জন্য।",
+                image: badge1,
+            },
+            {
+                id: 29,
+                bnTitle: "হেড অফ সায়েন্স ডিপার্টমেন্ট",
+                enTitle: "Head of Science Department",
+                description:
+                    "বিজ্ঞান, গবেষণা ও উদ্ভাবনবিষয়ক বিভাগের প্রধানের জন্য।",
+                image: badge2,
+            },
+        ],
+    },
+    {
+        id: "honorary",
+        index: "৫",
+        bnTitle: "সম্মানসূচক ও উপদেষ্টা পর্যায়ের ব্যাজ",
+        enTitle: "Honorary & Advisory Board",
+        summary:
+            "সংগঠনের বিশেষ মর্যাদাসম্পন্ন ব্যক্তি, উপদেষ্টা এবং আমন্ত্রিত অতিথিদের স্বতন্ত্রভাবে পরিচিত করার জন্য এই শ্রেণির ব্যাজগুলো নির্ধারণ করা হয়েছে।",
+        badges: [
+            {
+                id: 30,
+                bnTitle: "অনারারি মেম্বার",
+                enTitle: "Honorable Member",
+                description:
+                    "সংগঠনের বিশেষ সম্মানিত সদস্য এবং উল্লেখযোগ্য অবদান রাখা ব্যক্তিদের জন্য এই ব্যাজ।",
+                image: badge4,
+            },
+            {
+                id: 31,
+                bnTitle: "উপদেষ্টা বোর্ড সদস্য",
+                enTitle: "Advisory Board Member",
+                description:
+                    "সংগঠনের নীতিনির্ধারণ, পরিকল্পনা এবং গুরুত্বপূর্ণ সিদ্ধান্ত গ্রহণে পরামর্শ প্রদানকারী উপদেষ্টা বোর্ডের সদস্যদের জন্য।",
+                image: badge3,
+            },
+            {
+                id: 32,
+                bnTitle: "গেস্ট মেম্বার",
+                enTitle: "Guest Member",
+                description:
+                    "সংগঠনের বিশেষ অনুষ্ঠান, সভা বা কার্যক্রমে আমন্ত্রিত অতিথিদের পরিচয়ের জন্য এই ব্যাজ।",
+                image: badge1,
+            },
+        ],
+    },
+    {
+        id: "media",
+        index: "৬",
+        bnTitle: "মিডিয়া, প্রচার ও সৃজনশীল কার্যক্রমের ব্যাজ",
+        enTitle: "Media, Outreach & Creative",
+        summary:
+            "সংগঠনের প্রচার, যোগাযোগ, ডিজিটাল উপস্থিতি এবং সৃজনশীল কাজের সঙ্গে যুক্ত সদস্যদের জন্য এই ব্যাজগুলো তৈরি করা হয়েছে।",
+        badges: [
+            {
+                id: 33,
+                bnTitle: "মিডিয়া অ্যান্ড প্রমোশন টিম",
+                enTitle: "Media and Promotion Team",
+                description:
+                    "সংগঠনের প্রচার-প্রচারণা, সংবাদ সংগ্রহ, অনুষ্ঠান কাভারেজ এবং গণযোগাযোগ কার্যক্রমে যুক্ত সদস্যদের জন্য।",
+                image: badge2,
+            },
+            {
+                id: 34,
+                bnTitle: "সোশ্যাল মিডিয়া ম্যানেজার",
+                enTitle: "Social Media Manager",
+                description:
+                    "সংগঠনের বিভিন্ন সামাজিক যোগাযোগমাধ্যমের অ্যাকাউন্ট পরিচালনা, কনটেন্ট প্রকাশ এবং অনলাইন যোগাযোগ ব্যবস্থাপনার দায়িত্বে থাকা ব্যক্তির জন্য।",
+                image: badge3,
+            },
+            {
+                id: 35,
+                bnTitle: "গ্রাফিক ডিজাইনার",
+                enTitle: "Graphic Designer",
+                description:
+                    "সংগঠনের পোস্টার, ব্যানার, ডিজিটাল কনটেন্ট এবং অন্যান্য গ্রাফিক ডিজাইনের কাজ করা সদস্যদের জন্য।",
+                image: badge4,
+            },
+            {
+                id: 36,
+                bnTitle: "ক্যাম্পাস অ্যাম্বাসেডর",
+                enTitle: "Campus Ambassador",
+                description:
+                    "বিভিন্ন শিক্ষাপ্রতিষ্ঠান ও ক্যাম্পাসে সংগঠনের প্রতিনিধিত্ব, প্রচার এবং নতুন সদস্যদের সঙ্গে যোগাযোগের দায়িত্বে থাকা ব্যক্তিদের জন্য।",
+                image: badge1,
+            },
+        ],
+    },
+    {
+        id: "advisors",
+        index: "৭",
+        bnTitle: "বিশেষজ্ঞ ও পেশাগত উপদেষ্টাদের ব্যাজ",
+        enTitle: "Specialist & Professional Advisors",
+        summary:
+            "সংগঠনের নির্দিষ্ট ক্ষেত্রে পেশাগত ও বিশেষজ্ঞ পর্যায়ের পরামর্শ প্রদানকারী ব্যক্তিদের স্বতন্ত্র পরিচয়ের জন্য এই ব্যাজগুলো রাখা হয়েছে।",
+        badges: [
+            {
+                id: 37,
+                bnTitle: "ফাইন্যান্সিয়াল অ্যাডভাইজার",
+                enTitle: "Financial Advisor",
+                description:
+                    "সংগঠনের আর্থিক পরিকল্পনা, বাজেট প্রণয়ন এবং আর্থিক ব্যবস্থাপনা বিষয়ে পরামর্শ প্রদানকারী ব্যক্তির জন্য।",
+                image: badge3,
+            },
+            {
+                id: 38,
+                bnTitle: "টেকনিক্যাল অ্যাডভাইজার",
+                enTitle: "Technical Adviser",
+                description:
+                    "সংগঠনের প্রযুক্তিগত উন্নয়ন, অবকাঠামো এবং প্রযুক্তিনির্ভর কার্যক্রম সম্পর্কে বিশেষজ্ঞ পরামর্শ প্রদানকারী ব্যক্তির জন্য।",
+                image: badge4,
+            },
+        ],
+    },
+];
+
+const benefits = [
+    {
+        title: "সদস্য শনাক্তকরণ",
+        detail: "বিভিন্ন অনুষ্ঠান ও কর্মসূচিতে সদস্যদের পদ ও দায়িত্ব সহজেই চিহ্নিত করা যাবে।",
+    },
+    {
+        title: "দায়িত্বের স্বচ্ছতা",
+        detail: "কে কোন বিভাগে বা কোন পদে দায়িত্ব পালন করছেন, তা সহজে বোঝা যাবে।",
+    },
+    {
+        title: "সাংগঠনিক শৃঙ্খলা",
+        detail: "সদস্যদের মধ্যে সাংগঠনিক কাঠামো ও দায়িত্ব সম্পর্কে সচেতনতা বৃদ্ধি পাবে।",
+    },
+    {
+        title: "পেশাদারিত্ব",
+        detail: "সভা, সেমিনার, প্রশিক্ষণ, সামাজিক কার্যক্রম এবং অন্যান্য আনুষ্ঠানিক অনুষ্ঠানে সংগঠনের প্রতিনিধিত্ব আরও সুন্দর হবে।",
+    },
+    {
+        title: "সদস্যদের স্বীকৃতি",
+        detail: "সদস্যদের কাজ, অভিজ্ঞতা ও দায়িত্বের স্বতন্ত্র পরিচয় তৈরি হবে।",
+    },
+];
+---
+
+<html lang="bn" class="scroll-smooth">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>৩৮টি বিশেষ স্টিল ব্যাজ — সাংগঠনিক পরিচয় ও পদমর্যাদা</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+
+    <body class="m3-surface min-h-screen antialiased selection:bg-[#d3e3fd] selection:text-[#041e49]">
+        <Header />
+        <!-- Hero Section -->
+        <section
+            id="overview"
+            class="relative overflow-hidden border-b border-[#e0e2ec] bg-gradient-to-br from-[#eef3fc] via-[#f8f9ff] to-[#e6eef8]"
+        >
+            <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-16 lg:px-8">
+                <div class="space-y-6 lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 rounded-full border border-[#005ac1]/20 bg-white/80 px-4 py-1.5 text-xs font-semibold text-[#005ac1] shadow-xs">
+                        <span class="h-2 w-2 rounded-full bg-[#005ac1]"></span>
+                        সাংগঠনিক কাঠামো ও আনুষ্ঠানিক স্বীকৃতি
+                    </div>
+
+                    <h2 class="text-3xl leading-tight font-bold tracking-tight text-[#191c20] sm:text-4xl lg:text-[2.75rem]">
+                        সংগঠনের সদস্যদের পরিচয় ও পদমর্যাদা নির্ধারণে ৩৮টি বিশেষ
+                        স্টিল ব্যাজের উদ্যোগ
+                    </h2>
+
+                    <p class="text-base leading-relaxed text-[#44474f]">
+                        সংগঠনের সদস্যদের পরিচয়, দায়িত্ব ও পদমর্যাদা আরও সুস্পষ্টভাবে
+                        তুলে ধরার লক্ষ্যে বিভিন্ন পদের জন্য বিশেষ ব্যাজ ডিজাইন ও প্রস্তুত
+                        করা হয়েছে। সংগঠনের প্রতিটি সদস্যের ভূমিকা ও অবদানকে
+                        স্বতন্ত্রভাবে চিহ্নিত করার উদ্দেশ্যে মোট ৩৮ ধরনের ব্যাজের
+                        পরিকল্পনা করা হয়েছে। প্রতিটি ব্যাজ উন্নতমানের স্টিলের ওপর
+                        নান্দনিকভাবে খোদাই করা হয়েছে, যা একই সঙ্গে দৃষ্টিনন্দন, টেকসই
+                        এবং আনুষ্ঠানিক পরিচয়ের প্রতীক হিসেবে ব্যবহৃত হবে।
+                    </p>
+
+                    <p class="rounded-3xl border border-[#c4c6d0]/70 bg-white/85 p-5 text-sm leading-relaxed text-[#191c20] shadow-xs sm:text-base">
+                        এই উদ্যোগের মূল উদ্দেশ্য শুধু সদস্যদের পরিচয় বহন করা নয়; বরং
+                        সংগঠনের সাংগঠনিক কাঠামোকে আরও সুসংগঠিত করা, দায়িত্বের
+                        বিভাজন স্পষ্ট করা এবং সদস্যদের মধ্যে নিজ নিজ অবস্থান ও দায়িত্ব
+                        সম্পর্কে সচেতনতা তৈরি করা। বিভিন্ন কার্যক্রম, সভা, অনুষ্ঠান ও
+                        সাংগঠনিক আয়োজনে ব্যাজগুলো সদস্যদের সহজে শনাক্ত করতে সহায়তা
+                        করবে।
+                    </p>
+
+                    <!-- M3 Metric Pills -->
+                    <div class="grid grid-cols-3 gap-3 pt-1">
+                        <div class="rounded-2xl bg-white p-4 shadow-xs ring-1 ring-[#e0e2ec]">
+                            <p class="text-2xl font-bold text-[#005ac1]">38</p>
+                            <p class="mt-0.5 text-xs font-medium text-[#44474f]">
+                                বিশেষ স্টিল ব্যাজ
+                            </p>
+                        </div>
+                        <div class="rounded-2xl bg-white p-4 shadow-xs ring-1 ring-[#e0e2ec]">
+                            <p class="text-2xl font-bold text-[#191c20]">7</p>
+                            <p class="mt-0.5 text-xs font-medium text-[#44474f]">
+                                সাংগঠনিক শ্রেণি
+                            </p>
+                        </div>
+                        <div class="rounded-2xl bg-white p-4 shadow-xs ring-1 ring-[#e0e2ec]">
+                            <p class="text-2xl font-bold text-[#005ac1]">
+                                100%
+                            </p>
+                            <p class="mt-0.5 text-xs font-medium text-[#44474f]">
+                                খোদাইকৃত স্টিল
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4-Badge Reference Showcase (badge1.jpg .. badge4.jpg) -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-[28px] border border-[#c4c6d0]/70 bg-white p-4 shadow-md sm:p-5">
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="text-xs font-semibold tracking-wider text-[#44474f] uppercase">
+                                Reference Samples
+                            </span>
+                            <span class="rounded-full bg-[#eff4ff] px-3 py-1 text-xs font-medium text-[#005ac1]">
+                                badge1–badge4.jpg
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            {badgeGallery.map((sample) => (
+                                <figure class="group overflow-hidden rounded-2xl border border-[#e0e2ec] bg-[#f3f5fa]">
+                                    <div class="aspect-square overflow-hidden">
+                                        <img
+                                            src={sample.src.src}
+                                            alt={sample.label}
+                                            loading="lazy"
+                                            class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                        />
+                                    </div>
+                                    <figcaption class="px-3 py-2">
+                                        <p class="text-xs font-semibold text-[#191c20]">
+                                            {sample.label}
+                                        </p>
+                                        <p class="text-[11px] text-[#44474f]">
+                                            {sample.caption}
+                                        </p>
+                                    </figcaption>
+                                </figure>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Filter & Search Controls (M3 Chips + Outlined Field) -->
+        <section
+            id="catalog"
+            class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"
+        >
+            <div class="mb-8 flex flex-col gap-4 rounded-[28px] border border-[#c4c6d0]/70 bg-white p-5 shadow-xs lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                    <p class="text-xs font-semibold tracking-wider text-[#005ac1] uppercase">
+                        ব্যাজগুলোর ধরন ও বিস্তারিত বিবরণ
+                    </p>
+                    <h2 class="text-2xl font-bold text-[#191c20]">
+                        সম্পূর্ণ ৩৮টি ব্যাজের ক্যাটালগ
+                    </h2>
+                </div>
+
+                <div class="relative w-full lg:w-80">
+                    <input
+                        id="badge-search"
+                        type="search"
+                        placeholder="পদ বা বিভাগ খুঁজুন (বাংলা / English)..."
+                        class="w-full rounded-full border border-[#74777f] bg-[#f8f9ff] px-4 py-2.5 text-sm text-[#191c20] placeholder-[#44474f] transition focus:border-[#005ac1] focus:bg-white focus:outline-none"
+                    />
+                </div>
+            </div>
+
+            <!-- Category Filter Chips -->
+            <div
+                class="mb-10 flex flex-wrap gap-2"
+                id="category-filters"
+                role="tablist"
+                aria-label="Badge Categories"
+            >
+                <button
+                    type="button"
+                    data-filter="all"
+                    class="filter-chip active-chip rounded-full bg-[#005ac1] px-4 py-2 text-sm font-medium text-white shadow-xs transition"
+                >
+                    সকল শ্রেণি (৩৮)
+                </button>
+                {categories.map((cat) => (
+                    <button
+                        type="button"
+                        data-filter={cat.id}
+                        class="filter-chip rounded-full border border-[#74777f] bg-white px-4 py-2 text-sm font-medium text-[#44474f] transition hover:bg-[#eef3fc] hover:text-[#191c20]"
+                    >
+                        {cat.index}. {cat.bnTitle} ({cat.badges.length})
+                    </button>
+                ))}
+            </div>
+
+            <!-- Category Sections -->
+            <div class="space-y-14">
+                {categories.map((cat) => (
+                    <section
+                        data-category-section={cat.id}
+                        class="category-section scroll-mt-24 space-y-5"
+                    >
+                        <div class="flex flex-col gap-2 border-b border-[#e0e2ec] pb-4 sm:flex-row sm:items-end sm:justify-between">
+                            <div>
+                                <span class="inline-block rounded-lg bg-[#d8e2ff] px-2.5 py-0.5 text-xs font-bold text-[#001a41]">
+                                    শ্রেণি {cat.index} · {cat.enTitle}
+                                </span>
+                                <h3 class="mt-2 text-xl font-bold text-[#191c20] sm:text-2xl">
+                                    {cat.index}. {cat.bnTitle}
+                                </h3>
+                                <p class="mt-1 max-w-3xl text-sm leading-relaxed text-[#44474f]">
+                                    {cat.summary}
+                                </p>
+                            </div>
+                            <span class="shrink-0 text-xs font-semibold text-[#44474f]">
+                                {cat.badges.length}টি পদ
+                            </span>
+                        </div>
+
+                        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                            {cat.badges.map((badge, idx) => (
+                                <article
+                                    data-badge-card
+                                    data-search={`${badge.bnTitle} ${badge.enTitle} ${badge.description} ${cat.bnTitle}`.toLowerCase()}
+                                    class="badge-card group flex flex-col justify-between overflow-hidden rounded-[24px] border border-[#e0e2ec] bg-white shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-[#005ac1]/40 hover:shadow-md"
+                                >
+                                    <div>
+                                        <div class="relative aspect-[4/3] overflow-hidden bg-[#eef3fc]">
+                                            <img
+                                                src={badge.image.src}
+                                                alt={`${badge.enTitle} steel badge`}
+                                                loading="lazy"
+                                                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                            />
+                                            <span class="absolute top-3 left-3 rounded-full bg-[#191c20]/80 px-2.5 py-0.5 text-xs font-semibold text-white backdrop-blur-xs">
+                                                #{badge.id} · {idx + 1}
+                                            </span>
+                                        </div>
+
+                                        <div class="p-5">
+                                            <p class="text-[11px] font-semibold tracking-wide text-[#005ac1] uppercase">
+                                                {badge.enTitle}
+                                            </p>
+                                            <h4 class="mt-1 text-base font-bold text-[#191c20]">
+                                                {badge.id}. {badge.bnTitle} (
+                                                {badge.enTitle})
+                                            </h4>
+                                            <p class="mt-2.5 text-sm leading-relaxed text-[#44474f]">
+                                                {badge.description}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="border-t border-[#f0f2f8] bg-[#f8f9ff] px-5 py-3 text-xs font-medium text-[#44474f]">
+                                        {cat.bnTitle}
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    </section>
+                ))}
+            </div>
+
+            <p
+                id="empty-state"
+                class="mt-10 hidden rounded-3xl border border-dashed border-[#c4c6d0] bg-white p-10 text-center text-sm font-medium text-[#44474f]"
+            >
+                আপনার অনুসন্ধানের সাথে মিলে এমন কোনো ব্যাজ পাওয়া যায়নি।
+            </p>
+        </section>
+
+        <!-- Benefits Section -->
+        <section id="benefits" class="border-t border-[#e0e2ec] bg-white py-14">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl space-y-3">
+                    <span class="text-xs font-semibold tracking-wider text-[#005ac1] uppercase">
+                        ব্যাজগুলোর গুরুত্ব ও ব্যবহার
+                    </span>
+                    <h2 class="text-2xl font-bold text-[#191c20] sm:text-3xl">
+                        সাংগঠনিক পরিচয় ও ব্যবহারিক সুবিধা
+                    </h2>
+                    <p class="text-sm leading-relaxed text-[#44474f] sm:text-base">
+                        এই ৩৮ ধরনের ব্যাজ সংগঠনের সাংগঠনিক পরিচয়কে আরও সুসংহত ও
+                        পেশাদার রূপ দিতে গুরুত্বপূর্ণ ভূমিকা পালন করবে। স্টিলের ওপর
+                        খোদাই করা হওয়ায় ব্যাজগুলো দীর্ঘস্থায়ী হবে এবং আনুষ্ঠানিক
+                        পরিবেশে সহজেই ব্যবহার করা যাবে।
+                    </p>
+                </div>
+
+                <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                    {benefits.map((item, i) => (
+                        <div class="rounded-[24px] border border-[#e0e2ec] bg-[#f8f9ff] p-5">
+                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#d8e2ff] text-sm font-bold text-[#001a41]">
+                                {i + 1}
+                            </span>
+                            <h3 class="mt-4 text-base font-bold text-[#191c20]">
+                                {item.title}
+                            </h3>
+                            <p class="mt-2 text-sm leading-relaxed text-[#44474f]">
+                                {item.detail}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion Section -->
+        <section
+            id="conclusion"
+            class="border-t border-[#e0e2ec] bg-[#eef3fc] py-14"
+        >
+            <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <div class="rounded-[28px] bg-white p-7 shadow-sm ring-1 ring-[#c4c6d0]/60 sm:p-10">
+                    <span class="text-xs font-semibold tracking-wider text-[#005ac1] uppercase">
+                        উপসংহার
+                    </span>
+                    <h2 class="mt-2 text-2xl font-bold text-[#191c20]">
+                        ঐক্য, দায়িত্ববোধ ও প্রাতিষ্ঠানিক মর্যাদা
+                    </h2>
+                    <div class="mt-4 space-y-4 text-sm leading-relaxed text-[#44474f] sm:text-base">
+                        <p>
+                            সংগঠনের সদস্যদের জন্য ৩৮ ধরনের বিশেষ স্টিল ব্যাজ তৈরি
+                            করার উদ্যোগটি সাংগঠনিক পরিচয়, শৃঙ্খলা ও পেশাদারিত্ব
+                            প্রতিষ্ঠার ক্ষেত্রে একটি গুরুত্বপূর্ণ পদক্ষেপ। প্রতিটি ব্যাজের
+                            পেছনে রয়েছে সদস্যদের নির্দিষ্ট দায়িত্ব, কাজের ক্ষেত্র এবং
+                            সাংগঠনিক অবস্থানের স্বীকৃতি।
+                        </p>
+                        <p>
+                            আমরা বিশ্বাস করি, এই ব্যাজগুলো কেবল পরিচয় বহনের মাধ্যম
+                            হিসেবেই সীমাবদ্ধ থাকবে না; বরং সংগঠনের প্রতি সদস্যদের
+                            দায়িত্ববোধ, অংশগ্রহণ এবং সাংগঠনিক সংহতি আরও শক্তিশালী
+                            করতে সহায়তা করবে। প্রত্যেক সদস্য নিজ নিজ দায়িত্ব
+                            যথাযথভাবে পালন করে সংগঠনের লক্ষ্য ও উদ্দেশ্য বাস্তবায়নে
+                            অবদান রাখবেন—এটাই এই উদ্যোগের মূল প্রত্যাশা।
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <style>
+            body {
+                font-family: "Hind Siliguri", "Roboto", system-ui, sans-serif;
+            }
+            .m3-surface {
+                background-color: #f8f9ff;
+                color: #191c20;
+            }
+        </style>
+
+        <script is:inline>
+            const searchInput = document.getElementById("badge-search");
+            const filterButtons = Array.from(
+                document.querySelectorAll(".filter-chip"),
+            );
+            const sections = Array.from(
+                document.querySelectorAll(".category-section"),
+            );
+            const emptyState = document.getElementById("empty-state");
+
+            let activeCategory = "all";
+
+            function applyFilters() {
+                const query = (searchInput?.value || "").trim().toLowerCase();
+                let totalVisibleCards = 0;
+
+                sections.forEach((section) => {
+                    const categoryId = section.getAttribute(
+                        "data-category-section",
+                    );
+                    const matchesCategory =
+                        activeCategory === "all" ||
+                        activeCategory === categoryId;
+                    const cards = Array.from(
+                        section.querySelectorAll("[data-badge-card]"),
+                    );
+                    let visibleInSection = 0;
+
+                    cards.forEach((card) => {
+                        const haystack = card.getAttribute("data-search") || "";
+                        const matchesQuery = !query || haystack.includes(query);
+                        const show = matchesCategory && matchesQuery;
+                        card.classList.toggle("hidden", !show);
+                        if (show) {
+                            visibleInSection += 1;
+                            totalVisibleCards += 1;
+                        }
+                    });
+
+                    section.classList.toggle(
+                        "hidden",
+                        !matchesCategory || visibleInSection === 0,
+                    );
+                });
+
+                emptyState?.classList.toggle("hidden", totalVisibleCards > 0);
+            }
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    activeCategory = btn.getAttribute("data-filter") || "all";
+                    filterButtons.forEach((b) => {
+                        const isSelected = b === btn;
+                        b.className = isSelected
+                            ? "filter-chip rounded-full bg-[#005ac1] px-4 py-2 text-sm font-medium text-white shadow-xs transition"
+                            : "filter-chip rounded-full border border-[#74777f] bg-white px-4 py-2 text-sm font-medium text-[#44474f] transition hover:bg-[#eef3fc] hover:text-[#191c20]";
+                    });
+                    applyFilters();
+                });
+            });
+
+            searchInput?.addEventListener("input", applyFilters);
+        </script>
+        <Footer />
+    </body>
+</html>

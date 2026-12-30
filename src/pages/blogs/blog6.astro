@@ -1,0 +1,944 @@
+---
+// src/pages/index.astro
+// Standalone Astro Page - Material Design 3 / MUI Theme with Tailwind CSS
+import "../../styles/global.css";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+const reportMeta = {
+    org: "Children &s Organization",
+    title: "সমন্বিত প্রতিবেদন: সদস্যপদ পরিচিতি, সাংগঠনিক লক্ষ্য ও আর্থিক নীতিমালা",
+    sources: [
+        "সদস্যপদ পরিচিতি ও নির্দেশিকা (৩ পৃষ্ঠা)",
+        "সদস্যপদ, প্রাথমিক ভর্তি ফি ও মাসিক চাঁদার প্রস্তাবিত নীতিমালা (২ পৃষ্ঠা)",
+    ],
+};
+
+const scopeAreas = [
+    {
+        area: "শিক্ষা ও সচেতনতা",
+        desc: "শিক্ষা উপকরণ বিতরণ, শিক্ষায় সহায়তা ও সচেতনতামূলক কার্যক্রম",
+        icon: "school",
+    },
+    {
+        area: "মানবিক সহায়তা",
+        desc: "অসহায় শিশু ও পরিবারের পাশে দাঁড়ানো এবং ত্রাণ কার্যক্রম",
+        icon: "volunteer_activism",
+    },
+    {
+        area: "স্বাস্থ্য ও পুষ্টি",
+        desc: "স্বাস্থ্যবিধি, পরিচ্ছন্নতা ও পুষ্টি সচেতনতা",
+        icon: "health_and_safety",
+    },
+    {
+        area: "মানসিক ও সাংস্কৃতিক বিকাশ",
+        desc: "খেলাধুলা, সৃজনশীলতা, সাংস্কৃতিক ও নৈতিক শিক্ষা",
+        icon: "palette",
+    },
+    {
+        area: "তরুণদের দক্ষতা উন্নয়ন",
+        desc: "নেতৃত্ব, দলগত কাজ ও সামাজিক দায়বদ্ধতা বৃদ্ধি",
+        icon: "groups",
+    },
+];
+
+const membershipFees = [
+    { role: "ভলান্টিয়ার", entry: "১০০ টাকা", monthly: "৫০ টাকা" },
+    { role: "সাধারণ সদস্য", entry: "২০০ টাকা", monthly: "১০০ টাকা" },
+    {
+        role: "সিনিয়র ভলান্টিয়ার / সমন্বয়ক",
+        entry: "৩০০ টাকা",
+        monthly: "১৫০ টাকা",
+    },
+    { role: "কার্যনির্বাহী সদস্য", entry: "৫০০ টাকা", monthly: "২০০ টাকা" },
+    {
+        role: "সভাপতি ও সাধারণ সম্পাদক",
+        entry: "১,০০০ টাকা",
+        monthly: "৩০০ টাকা",
+    },
+    { role: "শুভেচ্ছাদূত", entry: "৫০০–১,০০০ টাকা", monthly: "২০০–৩০০ টাকা" },
+    { role: "উপদেষ্টা", entry: "১,০০০–২,০০০ টাকা", monthly: "৫০০ টাকা" },
+    { role: "আজীবন সদস্য / পৃষ্ঠপোষক", entry: "৫,০০০+ টাকা", monthly: "ঐচ্ছিক" },
+];
+
+const incomeBreakdown = [
+    {
+        role: "ভলান্টিয়ার",
+        amount: "৳১,০০০",
+        percent: "16.4%",
+        color: "bg-blue-500",
+    },
+    {
+        role: "সাধারণ ও নির্বাহী সদস্য",
+        amount: "৳১,৫০০",
+        percent: "24.6%",
+        color: "bg-indigo-500",
+    },
+    {
+        role: "সভাপতি ও সাধারণ সম্পাদক",
+        amount: "৳৬০০",
+        percent: "9.8%",
+        color: "bg-teal-500",
+    },
+    {
+        role: "শুভেচ্ছাদূত",
+        amount: "৳১,০০০",
+        percent: "16.4%",
+        color: "bg-amber-500",
+    },
+    {
+        role: "উপদেষ্টা",
+        amount: "৳২,০০০",
+        percent: "32.8%",
+        color: "bg-purple-500",
+    },
+];
+
+const fundRules = [
+    { topic: "চাঁদা প্রদানের সময়", rule: "প্রতি মাসের ১–১০ তারিখ" },
+    { topic: "পরিশোধের মাধ্যম", rule: "নগদ, bKash অথবা Nagad" },
+    { topic: "রশিদ সংরক্ষণ", rule: "লিখিত রশিদ বা ডিজিটাল কনফার্মেশন" },
+    { topic: "হিসাব প্রকাশ", rule: "প্রতি মাসের ১৫ তারিখের মধ্যে" },
+];
+
+const docComparison = [
+    {
+        criteria: "মূল উদ্দেশ্য",
+        intro: "সদস্য আকৃষ্ট ও উদ্বুদ্ধ করা",
+        finance: "নিজস্ব তহবিল গঠন",
+    },
+    {
+        criteria: "প্রধান বিষয়",
+        intro: "লক্ষ্য, কর্মপরিধি ও সুবিধা",
+        finance: "ভর্তি ফি ও মাসিক চাঁদা",
+    },
+    {
+        criteria: "দায়িত্ব",
+        intro: "সদস্যদের আচরণ ও অংশগ্রহণ",
+        finance: "কোষাধ্যক্ষ ও নির্বাহী কমিটির দায়িত্ব",
+    },
+    {
+        criteria: "স্বচ্ছতা",
+        intro: "সাংগঠনিক মূল্যবোধ",
+        finance: "আর্থিক হিসাব ও রশিদ",
+    },
+    {
+        criteria: "দীর্ঘমেয়াদি লক্ষ্য",
+        intro: "দক্ষ ও দায়িত্বশীল সদস্য তৈরি",
+        finance: "টেকসই আর্থিক ব্যবস্থা",
+    },
+];
+
+const inconsistencies = [
+    {
+        topic: "সাধারণ সদস্যের চাঁদা",
+        current: "১০০ টাকা",
+        proposal: "নমুনা আয়ের হিসাবে ১৫০ টাকা গড় ধরা হয়েছে",
+    },
+    {
+        topic: "উপদেষ্টার চাঁদা",
+        current: "বাধ্যতামূলক নয়, ৫০০ টাকা উৎসাহিত",
+        proposal: "ঐচ্ছিক অর্থ প্রদানের বিষয়টি হিসাবের নিয়মে স্পষ্ট করা",
+    },
+    {
+        topic: "আজীবন সদস্য",
+        current: "৫,০০০+ টাকা",
+        proposal: "আজীবন সদস্যের অধিকার ও দায়িত্ব নির্ধারণ",
+    },
+    {
+        topic: "শুভেচ্ছাদূত",
+        current: "ফি ও চাঁদা নির্ধারিত",
+        proposal: "পদটির প্রকৃত দায়িত্ব ও প্রত্যাশা নির্দিষ্ট করা",
+    },
+    {
+        topic: "চাঁদা মওকুফ",
+        current: "সভাপতি ও কোষাধ্যক্ষের অনুমোদন",
+        proposal: "অনুমোদনের লিখিত রেকর্ড রাখা",
+    },
+];
+
+const recommendations = [
+    {
+        phase: "প্রথম পর্যায়",
+        title: "সাংগঠনিক ভিত্তি শক্তিশালী করা",
+        items: [
+            "একটি পূর্ণাঙ্গ গঠনতন্ত্র তৈরি করা।",
+            "সদস্যপদ গ্রহণ ও নবায়নের নিয়ম নির্ধারণ।",
+            "প্রতিটি পদে দায়িত্ব ও ক্ষমতার সীমা নির্ধারণ।",
+            "নির্বাহী কমিটির মেয়াদ ও নির্বাচন প্রক্রিয়া নির্ধারণ।",
+        ],
+    },
+    {
+        phase: "দ্বিতীয় পর্যায়",
+        title: "আর্থিক স্বচ্ছতা",
+        items: [
+            "পৃথক হিসাব খাতা ও ডিজিটাল হিসাব ব্যবস্থা চালু করা।",
+            "প্রতি মাসে আয়-ব্যয়ের বিবরণী প্রকাশ করা।",
+            "প্রকল্পভিত্তিক বাজেট ও ব্যয়ের রেকর্ড রাখা।",
+            "বার্ষিক আর্থিক প্রতিবেদন তৈরি করা।",
+        ],
+    },
+    {
+        phase: "তৃতীয় পর্যায়",
+        title: "কার্যক্রম ও সদস্য উন্নয়ন",
+        items: [
+            "নতুন সদস্যদের জন্য Orientation Programme চালু করা।",
+            "স্বেচ্ছাসেবকদের নিয়মিত প্রশিক্ষণের ব্যবস্থা করা।",
+            "প্রতিটি প্রকল্পে দায়িত্বপ্রাপ্ত টিম লিডার নিয়োগ করা।",
+            "সক্রিয় সদস্যদের কাজ মূল্যায়নের ব্যবস্থা রাখা।",
+        ],
+    },
+    {
+        phase: "চতুর্থ পর্যায়",
+        title: "শিশু সুরক্ষা ও জবাবদিহি",
+        items: [
+            "শিশু সুরক্ষা নীতিমালা (Child Protection Policy) তৈরি করা।",
+            "অভিযোগ গ্রহণ ও সমাধানের ব্যবস্থা রাখা।",
+            "শিশু ও অভিভাবকদের সম্মতি গ্রহণের নিয়ম চালু করা।",
+            "সংগঠনের কার্যক্রমের ফলাফল নিয়মিত প্রকাশ করা।",
+        ],
+    },
+];
+---
+
+<!doctype html>
+<html lang="bn" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{reportMeta.org} - সমন্বিত প্রতিবেদন</title>
+        <!-- Google Fonts: Hind Siliguri for clean Bangla + Roboto for numbers/English + Material Symbols -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            body {
+                font-family: "Hind Siliguri", "Roboto", sans-serif;
+                background-color: #f4f6f8; /* MUI surface background */
+                color: #1c1b1f;
+            }
+            .material-symbols-outlined {
+                font-variation-settings:
+                    "FILL" 0,
+                    "wght" 400,
+                    "GRAD" 0,
+                    "opsz" 24;
+            }
+        </style>
+    </head>
+    <body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+        <!-- MUI App Bar -->
+        <Header />
+        <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+            <!-- Hero Card (Material Surface Container High) -->
+            <section class="bg-gradient-to-br from-indigo-700 via-indigo-600 to-blue-600 text-white rounded-3xl p-6 sm:p-10 shadow-lg">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-medium mb-4">
+                    <span class="material-symbols-outlined text-sm">
+                        description
+                    </span>
+                    <span>সমন্বিত প্রতিবেদন</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-bold leading-snug mb-3">
+                    {reportMeta.title}
+                </h1>
+                <p class="text-indigo-100 text-sm sm:text-base max-w-3xl mb-6">
+                    প্রদত্ত দুটি নথির ভিত্তিতে প্রস্তুতকৃত সাংগঠনিক দর্শন, কর্মপরিধি,
+                    সদস্যপদের আর্থিক কাঠামো এবং ভবিষ্যৎ উন্নয়ন পরিকল্পনা।
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    {reportMeta.sources.map((src, i) => (
+                        <div class="flex items-center gap-2 bg-white/10 border border-white/20 rounded-xl px-4 py-2 text-xs sm:text-sm">
+                            <span class="w-5 h-5 rounded-full bg-white text-indigo-700 font-bold flex items-center justify-center text-xs shrink-0">
+                                {i + 1}
+                            </span>
+                            <span>{src}</span>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Section 1: Executive Summary -->
+            <section
+                id="summary"
+                class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80"
+            >
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                        ১
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        নির্বাহী সারসংক্ষেপ
+                    </h2>
+                </div>
+                <p class="text-slate-700 leading-relaxed mb-5">
+                    <strong>{reportMeta.org}</strong> একটি মানবিক ও সমাজকল্যাণমূলক
+                    স্বেচ্ছাসেবী সংগঠন, যার প্রধান লক্ষ্য শিশুদের কল্যাণ, শিক্ষা,
+                    স্বাস্থ্য, মানসিক বিকাশ এবং মৌলিক অধিকার নিশ্চিত করার মাধ্যমে
+                    সমাজে ইতিবাচক পরিবর্তন আনা।
+                </p>
+                <div class="grid sm:grid-cols-2 gap-4 mb-5">
+                    <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                        <h3 class="font-semibold text-indigo-900 mb-1 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-indigo-600 text-lg">
+                                diversity_3
+                            </span>
+                            সাংগঠনিক ও মানবিক দিক
+                        </h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            সংগঠনের উদ্দেশ্য, কর্মপরিধি, সদস্য হওয়ার কারণ, সদস্যদের
+                            দায়িত্ব এবং ব্যক্তিগত ও পেশাগত উন্নয়নের সুযোগ।
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-100">
+                        <h3 class="font-semibold text-teal-900 mb-1 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-teal-600 text-lg">
+                                account_balance_wallet
+                            </span>
+                            আর্থিক ও প্রশাসনিক দিক
+                        </h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            সদস্যপদ অনুযায়ী ভর্তি ফি, মাসিক চাঁদা, সম্ভাব্য আয় এবং
+                            তহবিল পরিচালনার নিয়মাবলি।
+                        </p>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600 bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+                    দুটি নথি একসঙ্গে বিবেচনা করলে দেখা যায়, সংগঠনটি সদস্যদের
+                    সম্মিলিত অংশগ্রহণের মাধ্যমে একটি স্বনির্ভর, দায়িত্বশীল ও
+                    দীর্ঘমেয়াদি সামাজিক উদ্যোগ গড়ে তোলার পরিকল্পনা করছে।
+                </p>
+            </section>
+
+            <!-- Section 2: Intro & Core Objectives -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                        ২
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        সংগঠনের পরিচিতি ও মূল উদ্দেশ্য
+                    </h2>
+                </div>
+                <p class="text-slate-600 mb-4 text-sm sm:text-base">
+                    সদস্যপদ পরিচিতি নথির প্রথম পৃষ্ঠায় সংগঠনটির মূল দর্শন ব্যাখ্যা করা
+                    হয়েছে। সংগঠনটির মূল উদ্দেশ্য হলো:
+                </p>
+                <ul class="grid sm:grid-cols-2 gap-3 mb-5">
+                    {[
+                        "সুবিধাবঞ্চিত শিশুদের শিক্ষা ও প্রয়োজনীয় সহায়তা প্রদান।",
+                        "শিশুদের স্বাস্থ্য, পুষ্টি ও পরিষ্কার-পরিচ্ছন্নতা সম্পর্কে সচেতনতা বৃদ্ধি।",
+                        "অসহায় শিশু ও পরিবারের পাশে দাঁড়ানো।",
+                        "শিশুদের মানসিক, সৃজনশীল ও সাংস্কৃতিক বিকাশে সহায়তা করা।",
+                        "তরুণদের নেতৃত্ব, দলগত কাজ ও সামাজিক দায়িত্ববোধ গড়ে তোলা।",
+                    ].map((obj) => (
+                        <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 text-slate-700 text-sm">
+                            <span class="material-symbols-outlined text-indigo-600 text-lg shrink-0 mt-0.5">
+                                check_circle
+                            </span>
+                            <span>{obj}</span>
+                        </li>
+                    ))}
+                </ul>
+                <p class="text-sm text-indigo-900 bg-indigo-50 px-4 py-3 rounded-xl border border-indigo-100 font-medium">
+                    সংগঠনটি মনে করে, সচেতন তরুণ সমাজ ও মানবিক মানসিকতার মানুষ
+                    একত্রিত হয়ে কাজ করলে বৃহত্তর সামাজিক পরিবর্তন সম্ভব।
+                </p>
+            </section>
+
+            <!-- Section 3: Scope of Work -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                        ৩
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        সংগঠনের কর্মপরিধি
+                    </h2>
+                </div>
+                <p class="text-slate-600 text-sm mb-5">
+                    সদস্যপদ পরিচিতি নথির প্রথম ও দ্বিতীয় পৃষ্ঠায় সংগঠনটির পাঁচটি প্রধান
+                    কর্মক্ষেত্র চিহ্নিত করা হয়েছে।
+                </p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
+                    {scopeAreas.map((item) => (
+                        <div class="p-4 rounded-2xl border border-slate-200 hover:shadow-md transition bg-white flex flex-col gap-2">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                                <span class="material-symbols-outlined">
+                                    {item.icon}
+                                </span>
+                            </div>
+                            <h3 class="font-bold text-slate-900">
+                                {item.area}
+                            </h3>
+                            <p class="text-sm text-slate-600">{item.desc}</p>
+                        </div>
+                    ))}
+                </div>
+                <p class="text-sm text-slate-600 italic">
+                    * এখানে একটি ইতিবাচক দিক হলো, সংগঠনটি শুধু শিশুদের সরাসরি
+                    সহায়তা নয়, বরং ভবিষ্যৎ স্বেচ্ছাসেবক ও নেতৃত্ব তৈরির বিষয়টিও গুরুত্ব
+                    দিয়েছে।
+                </p>
+            </section>
+
+            <!-- Section 4: Member Benefits -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                        ৪
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        সদস্যপদ থেকে প্রাপ্ত সুবিধা
+                    </h2>
+                </div>
+                <p class="text-slate-600 text-sm mb-5">
+                    সদস্যপদ পরিচিতি নথির দ্বিতীয় ও তৃতীয় পৃষ্ঠায় সদস্যদের জন্য তিন
+                    ধরনের সুবিধা উল্লেখ করা হয়েছে।
+                </p>
+                <div class="grid md:grid-cols-3 gap-4 mb-5">
+                    <div class="p-5 rounded-2xl bg-blue-50/60 border border-blue-100">
+                        <h3 class="font-bold text-blue-900 mb-3">
+                            ক. ব্যক্তিগত ও দক্ষতাগত উন্নয়ন
+                        </h3>
+                        <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                            <li>নেতৃত্ব ও সিদ্ধান্ত গ্রহণ</li>
+                            <li>যোগাযোগ ও উপস্থাপনা দক্ষতা বৃদ্ধি</li>
+                            <li>সমস্যা সমাধান ও সময় ব্যবস্থাপনা</li>
+                            <li>আত্মবিশ্বাস ও মানসিক প্রশান্তি</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+                        <h3 class="font-bold text-emerald-900 mb-3">
+                            খ. সামাজিক ও নেটওয়ার্কিং সুবিধা
+                        </h3>
+                        <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                            <li>
+                                সচেতন ও উদ্যোগী মানুষের সঙ্গে পরিচিত হওয়ার সুযোগ
+                            </li>
+                            <li>সামাজিক সম্মান ও স্বীকৃতি</li>
+                            <li>
+                                বিভিন্ন মানুষের সঙ্গে দলগতভাবে কাজ করার অভিজ্ঞতা
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-purple-50/60 border border-purple-100">
+                        <h3 class="font-bold text-purple-900 mb-3">
+                            গ. পেশাগত ও ক্যারিয়ারগত সুবিধা
+                        </h3>
+                        <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                            <li>স্বেচ্ছাসেবী কাজের মাধ্যমে CV সমৃদ্ধ করার সুযোগ</li>
+                            <li>
+                                সক্রিয় সদস্যদের অংশগ্রহণের সনদ ও সুপারিশপত্র পাওয়ার
+                                সুযোগ
+                            </li>
+                            <li>
+                                ইভেন্ট ব্যবস্থাপনা, বাজেট পরিকল্পনা ও সাংগঠনিক কাজের
+                                অভিজ্ঞতা
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="text-sm text-amber-900 bg-amber-50 p-3.5 rounded-xl border border-amber-200 flex items-start gap-2">
+                    <span class="material-symbols-outlined text-amber-600 text-lg shrink-0 mt-0.5">
+                        info
+                    </span>
+                    <span>
+                        এগুলো সদস্যদের আকৃষ্ট করার ক্ষেত্রে কার্যকর হতে পারে। তবে সনদ ও
+                        সুপারিশপত্রের বিষয়টি সক্রিয়তা ও কাজের স্বীকৃতির ভিত্তিতে
+                        পরিচালিত হওয়া উচিত।
+                    </span>
+                </div>
+            </section>
+
+            <!-- Section 5: Membership Tiers & Fees -->
+            <section
+                id="fees"
+                class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80"
+            >
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                        ৫
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        সদস্যপদের ধরন ও আর্থিক কাঠামো
+                    </h2>
+                </div>
+                <p class="text-slate-600 text-sm mb-4">
+                    আর্থিক নীতিমালা নথির প্রথম পৃষ্ঠায় পদবি অনুযায়ী আট ধরনের সদস্যপদ
+                    বা সাংগঠনিক অবস্থানের জন্য প্রাথমিক ভর্তি ফি এবং মাসিক চাঁদার
+                    প্রস্তাব দেওয়া হয়েছে।
+                </p>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 mb-6">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead class="bg-slate-100 text-slate-700 font-semibold">
+                            <tr>
+                                <th class="py-3 px-4 border-b border-slate-200">
+                                    সদস্যপদের ধরন
+                                </th>
+                                <th class="py-3 px-4 border-b border-slate-200">
+                                    ভর্তি ফি
+                                </th>
+                                <th class="py-3 px-4 border-b border-slate-200">
+                                    মাসিক চাঁদা
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            {membershipFees.map((row) => (
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="py-3 px-4 font-medium text-slate-900">
+                                        {row.role}
+                                    </td>
+                                    <td class="py-3 px-4 text-slate-700">
+                                        {row.entry}
+                                    </td>
+                                    <td class="py-3 px-4 text-indigo-700 font-medium">
+                                        {row.monthly}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                    <h3 class="font-bold text-slate-900 mb-3">
+                        আর্থিক কাঠামোর বিশেষ দিক
+                    </h3>
+                    <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                        <li>
+                            শিক্ষার্থী ও অসচ্ছল ভলান্টিয়ারদের জন্য আর্থিক সুবিধা
+                            বিবেচনা করা হবে।
+                        </li>
+                        <li>
+                            সভাপতি ও কোষাধ্যক্ষের অনুমোদনে অসচ্ছল সদস্যের মাসিক চাঁদা
+                            শিথিল বা মওকুফ করা যাবে।
+                        </li>
+                        <li>
+                            উপদেষ্টাদের ক্ষেত্রে মাসিক চাঁদা বাধ্যতামূলক নয়, তবে ন্যূনতম
+                            ৫০০ টাকা দেওয়ার জন্য উৎসাহিত করা হয়েছে।
+                        </li>
+                        <li>
+                            আজীবন সদস্য বা পৃষ্ঠপোষকদের ক্ষেত্রে বড় অঙ্কের এককালীন অর্থ
+                            প্রদানের ব্যবস্থা রাখা হয়েছে।
+                        </li>
+                    </ul>
+                    <p class="mt-3 text-xs text-slate-500">
+                        এই কাঠামোর ইতিবাচক দিক হচ্ছে, বিভিন্ন আর্থিক সামর্থ্যের
+                        মানুষকে সংগঠনে যুক্ত হওয়ার সুযোগ দেওয়া হয়েছে।
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 6: Projected Income -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                        ৬
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        সম্ভাব্য মাসিক ও বার্ষিক আয়
+                    </h2>
+                </div>
+                <p class="text-slate-600 text-sm mb-5">
+                    আর্থিক নীতিমালার দ্বিতীয় পৃষ্ঠায় ৪০ জন সক্রিয় সদস্যের একটি নমুনা
+                    হিসাব দেওয়া হয়েছে।
+                </p>
+                <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                    <div class="p-5 rounded-2xl bg-indigo-600 text-white shadow-sm">
+                        <p class="text-indigo-100 text-sm">সম্ভাব্য মাসিক আয়</p>
+                        <p class="text-3xl font-bold mt-1">৳৬,১০০</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-teal-600 text-white shadow-sm">
+                        <p class="text-teal-100 text-sm">সম্ভাব্য বার্ষিক আয়</p>
+                        <p class="text-3xl font-bold mt-1">৳৭৩,২০০</p>
+                    </div>
+                </div>
+                <h3 class="font-bold text-slate-800 mb-3 text-sm">
+                    সদস্যভিত্তিক মাসিক আয়ের বণ্টন
+                </h3>
+                <div class="space-y-3 mb-5">
+                    {incomeBreakdown.map((item) => (
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium text-slate-700">
+                                    {item.role}
+                                </span>
+                                <span class="font-bold text-slate-900">
+                                    {item.amount}{" "}
+                                    <span class="text-xs font-normal text-slate-500">
+                                        ({item.percent})
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div
+                                    class={`h-full rounded-full ${item.color}`}
+                                    style={`width: ${item.percent}`}
+                                ></div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                <p class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+                    <strong>উৎস:</strong> আর্থিক নীতিমালা, পৃষ্ঠা ২। হিসাবটি
+                    গাণিতিকভাবে সঠিক। তবে এটি একটি সম্ভাব্য হিসাব, নিশ্চিত আয় নয়।
+                    প্রকৃত আয় নির্ভর করবে সদস্যসংখ্যা, নিয়মিত চাঁদা প্রদান এবং সদস্যদের
+                    আর্থিক সক্ষমতার ওপর।
+                </p>
+            </section>
+
+            <!-- Section 7: Fund Management -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                        ৭
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        চাঁদা সংগ্রহ ও তহবিল ব্যবস্থাপনা
+                    </h2>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                    {fundRules.map((item) => (
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <p class="text-xs text-slate-500 mb-1">
+                                {item.topic}
+                            </p>
+                            <p class="font-semibold text-slate-900 text-sm">
+                                {item.rule}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+                <p class="text-sm text-slate-700 mb-4">
+                    এছাড়া, কোনো সদস্য উপযুক্ত কারণ ছাড়া পরপর তিন মাস চাঁদা বকেয়া
+                    রাখলে নির্বাহী কমিটি তার সঙ্গে যোগাযোগ করবে এবং প্রয়োজনে সদস্যপদ
+                    স্থগিত রাখতে পারবে।
+                </p>
+                <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100 text-sm">
+                    <p class="font-bold text-indigo-950 mb-2">
+                        মূল্যায়ন ও অতিরিক্ত প্রয়োজনীয় নিয়ম:
+                    </p>
+                    <p class="text-slate-700 mb-2">
+                        এটি আর্থিক স্বচ্ছতা নিশ্চিত করার একটি ভালো প্রাথমিক কাঠামো।
+                        তবে সংগঠনের অর্থ ব্যবস্থাপনায় আরও কিছু বিষয় যুক্ত করা প্রয়োজন:
+                    </p>
+                    <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                        <li>
+                            মাসিক আয়-ব্যয়ের পাশাপাশি ব্যাংক বা মোবাইল ব্যাংকিং
+                            অ্যাকাউন্টের মালিকানা ও নিয়ন্ত্রণ নির্ধারণ।
+                        </li>
+                        <li>
+                            বড় অঙ্কের ব্যয়ের ক্ষেত্রে একাধিক দায়িত্বশীল ব্যক্তির
+                            অনুমোদন।
+                        </li>
+                        <li>বছরে অন্তত একবার অভ্যন্তরীণ আর্থিক পর্যালোচনা।</li>
+                        <li>বকেয়া ও মওকুফকৃত চাঁদার পৃথক রেকর্ড সংরক্ষণ।</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 8: Integrated Evaluation -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                        ৮
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        দুটি নথির সমন্বিত মূল্যায়ন
+                    </h2>
+                </div>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 mb-6">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead class="bg-slate-100 text-slate-700 font-semibold">
+                            <tr>
+                                <th class="py-3 px-4 border-b border-slate-200">
+                                    মূল্যায়নের বিষয়
+                                </th>
+                                <th class="py-3 px-4 border-b border-slate-200">
+                                    সদস্যপদ পরিচিতি
+                                </th>
+                                <th class="py-3 px-4 border-b border-slate-200">
+                                    আর্থিক নীতিমালা
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            {docComparison.map((row) => (
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-semibold text-slate-900">
+                                        {row.criteria}
+                                    </td>
+                                    <td class="py-3 px-4 text-slate-700">
+                                        {row.intro}
+                                    </td>
+                                    <td class="py-3 px-4 text-slate-700">
+                                        {row.finance}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-3">শক্তিশালী দিকসমূহ</h3>
+                <div class="grid sm:grid-cols-2 gap-3 text-sm">
+                    {[
+                        {
+                            t: "সুস্পষ্ট মানবিক উদ্দেশ্য:",
+                            d: "শিশুদের শিক্ষা, স্বাস্থ্য ও সুরক্ষাকে কেন্দ্র করে সংগঠনের কার্যক্রম সাজানো হয়েছে।",
+                        },
+                        {
+                            t: "সদস্যদের জন্য মূল্য তৈরি:",
+                            d: "সদস্যদের শুধু স্বেচ্ছাসেবক হিসেবে নয়, বরং ভবিষ্যৎ নেতৃত্ব ও দক্ষতা বিকাশের অংশীদার হিসেবে বিবেচনা করা হয়েছে।",
+                        },
+                        {
+                            t: "অন্তর্ভুক্তিমূলক আর্থিক ব্যবস্থা:",
+                            d: "বিভিন্ন পদ ও সামর্থ্য অনুযায়ী চাঁদা নির্ধারণ করা হয়েছে।",
+                        },
+                        {
+                            t: "নিজস্ব অর্থায়নের চিন্তা:",
+                            d: "বাইরের অনুদানের ওপর সম্পূর্ণ নির্ভরশীল না হয়ে নিজস্ব তহবিল গঠনের পরিকল্পনা রয়েছে।",
+                        },
+                        {
+                            t: "জবাবদিহির প্রাথমিক ব্যবস্থা:",
+                            d: "নির্দিষ্ট সময়ের মধ্যে চাঁদা সংগ্রহ ও আয়-ব্যয়ের হিসাব প্রকাশের নিয়ম রয়েছে।",
+                        },
+                    ].map((s) => (
+                        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100 text-slate-700">
+                            <strong class="text-emerald-900">{s.t}</strong>{" "}
+                            {s.d}
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Section 9: Gaps & Areas for Improvement -->
+            <section
+                id="gaps"
+                class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80"
+            >
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center font-bold">
+                        ৯
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        চিহ্নিত দুর্বলতা ও উন্নয়নের ক্ষেত্র
+                    </h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-slate-900 mb-2">
+                            ক. সদস্যপদ ও সাংগঠনিক কাঠামো
+                        </h3>
+                        <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                            <li>
+                                সদস্য হওয়ার জন্য ন্যূনতম বয়স, যোগ্যতা ও আবেদন প্রক্রিয়া
+                                নেই।
+                            </li>
+                            <li>
+                                সদস্যপদ বাতিল, পদত্যাগ এবং নতুন সদস্য অনুমোদনের
+                                প্রক্রিয়া নেই।
+                            </li>
+                            <li>
+                                বিভিন্ন পদে নিয়োগ বা পদোন্নতির মানদণ্ড ব্যাখ্যা করা
+                                হয়নি।
+                            </li>
+                            <li>
+                                শুভেচ্ছাদূত, উপদেষ্টা ও আজীবন সদস্যদের প্রকৃত দায়িত্ব ও
+                                সিদ্ধান্ত গ্রহণের ক্ষমতা স্পষ্ট নয়।
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-rose-50/60 border border-rose-100">
+                        <h3 class="font-bold text-rose-900 mb-2">
+                            খ. শিশু সুরক্ষা (Child Protection Policy)
+                        </h3>
+                        <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                            <li>শিশুদের সঙ্গে স্বেচ্ছাসেবকদের আচরণবিধি।</li>
+                            <li>শিশুদের ছবি ও ব্যক্তিগত তথ্য ব্যবহারের অনুমতি।</li>
+                            <li>
+                                শিশু নির্যাতন বা অনাকাঙ্ক্ষিত আচরণের অভিযোগ জানানোর
+                                ব্যবস্থা।
+                            </li>
+                            <li>
+                                শিশুদের সঙ্গে সরাসরি কাজ করা সদস্যদের যাচাই ও
+                                তদারকি।
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-100">
+                        <h3 class="font-bold text-amber-900 mb-2">
+                            গ. আর্থিক ব্যবস্থাপনা
+                        </h3>
+                        <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                            <li>
+                                অর্থের চূড়ান্ত নিয়ন্ত্রণ কার হাতে থাকবে তা স্পষ্ট নয়।
+                            </li>
+                            <li>বড় ব্যয়ের অনুমোদন প্রক্রিয়া নির্ধারিত হয়নি।</li>
+                            <li>আর্থিক বছরের শেষে প্রতিবেদন প্রকাশের নিয়ম নেই।</li>
+                            <li>
+                                চাঁদা ও অনুদানের মধ্যে পৃথক হিসাব রাখার নির্দেশনা
+                                নেই।
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-slate-900 mb-2">
+                            ঘ. সদস্যদের সুবিধা ও প্রত্যাশা
+                        </h3>
+                        <p class="text-slate-700 leading-relaxed">
+                            সদস্যপদ পরিচিতিতে অনেক সুবিধার কথা বলা হয়েছে, কিন্তু
+                            সেগুলো কীভাবে বাস্তবায়িত হবে তা বিস্তারিত বলা হয়নি।
+                            উদাহরণস্বরূপ, সনদপত্র প্রদানের যোগ্যতা, সুপারিশপত্রের
+                            মানদণ্ড এবং সদস্যদের প্রশিক্ষণের সুযোগ নির্দিষ্ট করা
+                            প্রয়োজন।
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 10: Inconsistencies -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
+                        ১০
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        বিশেষভাবে সমাধান করা প্রয়োজন এমন কিছু অসংগতি
+                    </h2>
+                </div>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 mb-4">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead class="bg-slate-100 text-slate-700 font-semibold">
+                            <tr>
+                                <th class="py-3 px-4 border-b border-slate-200">
+                                    বিষয়
+                                </th>
+                                <th class="py-3 px-4 border-b border-slate-200">
+                                    বর্তমান অবস্থা
+                                </th>
+                                <th class="py-3 px-4 border-b border-slate-200">
+                                    প্রস্তাব
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            {inconsistencies.map((row) => (
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-medium text-slate-900">
+                                        {row.topic}
+                                    </td>
+                                    <td class="py-3 px-4 text-slate-600">
+                                        {row.current}
+                                    </td>
+                                    <td class="py-3 px-4 text-indigo-700 font-medium">
+                                        {row.proposal}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-slate-600">
+                    বিশেষ করে নমুনা আয়ের হিসাবে সাধারণ ও নির্বাহী সদস্যদের জনপ্রতি
+                    ১৫০ টাকা গড় ধরা হয়েছে। এটি সরাসরি নীতিমালার নির্ধারিত হার নয়।
+                    তাই এই হিসাবের পেছনে সদস্যদের অনুপাত পরিষ্কার করা উচিত।
+                </p>
+            </section>
+
+            <!-- Section 11: Recommendations -->
+            <section
+                id="recommendations"
+                class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80"
+            >
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                        ১১
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        ভবিষ্যৎ উন্নয়নের জন্য সুপারিশ
+                    </h2>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    {recommendations.map((rec) => (
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-semibold mb-2">
+                                {rec.phase}
+                            </span>
+                            <h3 class="font-bold text-slate-900 mb-3">
+                                {rec.title}
+                            </h3>
+                            <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside">
+                                {rec.items.map((item) => (
+                                    <li>{item}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Section 12: Conclusion -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                        ১২
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                        চূড়ান্ত মতামত ও উপসংহার
+                    </h2>
+                </div>
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    প্রদত্ত দুটি নথি পর্যালোচনা করে বলা যায়,{" "}
+                    <strong>{reportMeta.org}</strong>-এর একটি ইতিবাচক সাংগঠনিক
+                    দর্শন এবং প্রাথমিক আর্থিক পরিকল্পনা রয়েছে। সংগঠনটির সবচেয়ে ভালো
+                    দিক হচ্ছে, এটি শুধু দাতব্য কার্যক্রম পরিচালনার চিন্তা করছে না; বরং
+                    সদস্যদের দক্ষতা বৃদ্ধি, নেতৃত্ব তৈরি এবং নিজস্ব অর্থায়নে একটি স্থায়ী
+                    সামাজিক কাঠামো গড়ে তোলার চেষ্টা করছে।
+                </p>
+                <p class="text-slate-700 leading-relaxed mb-6">
+                    তবে দুটি নথিই বর্তমানে মূলত পরিচিতিমূলক ও প্রস্তাবনামূলক। একটি
+                    পূর্ণাঙ্গ ও কার্যকর সংগঠন পরিচালনার জন্য আরও কিছু প্রশাসনিক
+                    নীতিমালা প্রয়োজন। বিশেষ করে গঠনতন্ত্র, শিশু সুরক্ষা, আর্থিক
+                    জবাবদিহি এবং সদস্যপদ ব্যবস্থাপনা সুস্পষ্ট করা জরুরি।
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <h3 class="font-bold text-emerald-900 mb-1">
+                            সামগ্রিক মূল্যায়ন: ইতিবাচক প্রাথমিক ভিত্তি
+                        </h3>
+                        <p class="text-sm text-emerald-800">
+                            সংগঠনটির লক্ষ্য, সদস্য আকৃষ্ট করার পরিকল্পনা এবং আর্থিক
+                            কাঠামো যথেষ্ট ভালো একটি সূচনা তৈরি করেছে।
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <h3 class="font-bold text-indigo-900 mb-1">
+                            মূল সিদ্ধান্ত
+                        </h3>
+                        <p class="text-sm text-indigo-800">
+                            সংগঠনটি বাস্তবায়নের উপযোগী একটি প্রাথমিক কাঠামো তৈরি
+                            করেছে। এখন প্রয়োজন সুনির্দিষ্ট নিয়ম, দায়িত্ব বণ্টন, আর্থিক
+                            নিয়ন্ত্রণ এবং বাস্তব কার্যক্রমের মাধ্যমে একটি পূর্ণাঙ্গ
+                            সাংগঠনিক ব্যবস্থায় রূপান্তর করা।
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-100 text-xs text-slate-600 leading-relaxed">
+                    <strong>প্রতিবেদনের পরিধি ও সীমাবদ্ধতা:</strong> এই প্রতিবেদনটি
+                    শুধুমাত্র প্রদত্ত দুটি PDF-এর তথ্যের ভিত্তিতে প্রস্তুত। সংগঠনটির প্রকৃত
+                    নিবন্ধন অবস্থা, বাস্তব সদস্যসংখ্যা, ইতোমধ্যে সম্পন্ন কার্যক্রম কিংবা
+                    আর্থিক লেনদেন যাচাই করা হয়নি। তাই নথিতে বর্ণিত বিষয়গুলোকে
+                    প্রস্তাবিত সাংগঠনিক পরিকল্পনা হিসেবে বিবেচনা করতে হবে, প্রতিষ্ঠিত
+                    বাস্তবতা হিসেবে নয়।
+                </div>
+            </section>
+        </main>
+
+        <Footer />
+    </body>
+</html>

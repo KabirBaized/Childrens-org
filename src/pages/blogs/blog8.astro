@@ -1,0 +1,316 @@
+---
+// src/pages/sdg.astro
+
+import "../../styles/global.css";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+const goals = [
+    {
+        index: "০১",
+        bn: "মানসম্মত শিক্ষা ও দক্ষতা উন্নয়ন",
+        en: "Quality Education & Skill Development",
+        sdg: "SDG 4",
+        accent: "bg-[#fde7ea] text-[#8c1d2c]",
+        border: "border-[#f4c7cd]",
+    },
+    {
+        index: "০২",
+        bn: "শিশু স্বাস্থ্য ও মানসিক সুস্থতা",
+        en: "Child Health & Mental Well-being",
+        sdg: "SDG 3",
+        accent: "bg-[#e1f5e9] text-[#145a32]",
+        border: "border-[#b9e4c9]",
+    },
+    {
+        index: "০৩",
+        bn: "জলবায়ু ও পরিবেশ সংরক্ষণ",
+        en: "Climate Action & Environment",
+        sdg: "SDG 13",
+        accent: "bg-[#e0f2f1] text-[#004d40]",
+        border: "border-[#b2dfdb]",
+    },
+    {
+        index: "০৪",
+        bn: "STEM ও উদ্ভাবন",
+        en: "STEM & Innovation",
+        sdg: "SDG 9",
+        accent: "bg-[#fff0e0] text-[#8a3c00]",
+        border: "border-[#fbd3ad]",
+    },
+    {
+        index: "০৫",
+        bn: "শান্তি, সম্প্রীতি ও দায়িত্বশীল নাগরিকত্ব",
+        en: "Peace, Harmony & Responsible Citizenship",
+        sdg: "SDG 16",
+        accent: "bg-[#e3f2fd] text-[#0d47a1]",
+        border: "border-[#bbdefb]",
+    },
+    {
+        index: "০৬",
+        bn: "অন্তর্ভুক্তিমূলক ও টেকসই কমিউনিটি গঠন",
+        en: "Inclusive & Sustainable Communities",
+        sdg: "SDG 11",
+        accent: "bg-[#f3e5f5] text-[#4a148c]",
+        border: "border-[#e1bee7]",
+    },
+];
+
+const contact = {
+    address: "Patuakhali Sodor, Patuakhali, Barishal, Bangladesh",
+    phoneDisplay: "01723035570",
+    phoneHref: "tel:+8801723035570",
+    email: "kabirbaized7@gmail.com",
+    emailHref: "mailto:kabirbaized7@gmail.com",
+    // Replace with your live URL or social profile links when ready
+    socialLinks: [
+        { label: "Website", href: "#" },
+        { label: "Facebook", href: "#" },
+        { label: "YouTube", href: "#" },
+    ],
+};
+---
+
+<html lang="bn" class="scroll-smooth">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Children &s Organization — SDG বাস্তবায়নে একসাথে</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+
+    <body class="m3-surface min-h-screen antialiased selection:bg-[#d3e3fd] selection:text-[#041e49]">
+        <Header />
+        <main>
+            <!-- Hero Section -->
+            <section class="relative overflow-hidden border-b border-[#e0e2ec] bg-gradient-to-br from-[#eef3fc] via-[#f8f9ff] to-[#e4f3ef]">
+                <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20 lg:px-8">
+                    <div class="max-w-4xl space-y-6">
+                        <div class="inline-flex items-center gap-2 rounded-full border border-[#005ac1]/20 bg-white/85 px-4 py-1.5 text-xs font-semibold text-[#005ac1] shadow-xs">
+                            <span aria-hidden="true">🌍</span>
+                            টেকসই উন্নয়ন লক্ষ্যমাত্রা (SDG)
+                        </div>
+
+                        <h2 class="text-3xl leading-tight font-bold tracking-tight text-[#191c20] sm:text-4xl lg:text-5xl">
+                            Children &amp;s Organization-এর সঙ্গে SDG বাস্তবায়নে
+                            একসাথে এগিয়ে চলুন!
+                        </h2>
+
+                        <p class="max-w-3xl text-base leading-relaxed text-[#44474f] sm:text-lg">
+                            শিশুদের শিক্ষা, স্বাস্থ্য, জলবায়ু সচেতনতা, বিজ্ঞান, ডিজিটাল
+                            দক্ষতা, নৈতিকতা ও নাগরিক দায়িত্ব বিকাশে
+                            <strong class="font-semibold text-[#191c20]">
+                                Children &amp;s Organization
+                            </strong>
+                            স্থানীয় সরকার ও বেসরকারি সংস্থার সঙ্গে সমন্বিতভাবে কাজ
+                            করছে।
+                        </p>
+
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <a
+                                href="#contact"
+                                class="inline-flex items-center gap-2 rounded-full bg-[#005ac1] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#004494]"
+                            >
+                                <span aria-hidden="true">🤝</span>
+                                আমাদের সঙ্গে অংশীদার হোন
+                            </a>
+                            <a
+                                href="#mission"
+                                class="inline-flex items-center gap-2 rounded-full border border-[#74777f] bg-white px-6 py-3 text-sm font-semibold text-[#191c20] transition hover:bg-[#eef3fc]"
+                            >
+                                আমাদের লক্ষ্য দেখুন
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goals Grid -->
+            <section
+                id="mission"
+                class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 lg:px-8"
+            >
+                <div class="mb-8 space-y-2">
+                    <span class="text-xs font-semibold tracking-wider text-[#005ac1] uppercase">
+                        Our Focus Areas
+                    </span>
+                    <h3 class="text-2xl font-bold text-[#191c20] sm:text-3xl">
+                        আমাদের লক্ষ্য—
+                    </h3>
+                </div>
+
+                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {goals.map((goal) => (
+                        <article
+                            class={`flex flex-col justify-between rounded-[24px] border bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${goal.border}`}
+                        >
+                            <div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <span
+                                        class={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${goal.accent}`}
+                                    >
+                                        {goal.sdg}
+                                    </span>
+                                    <span class="text-xs font-semibold text-[#74777f]">
+                                        {goal.index}
+                                    </span>
+                                </div>
+
+                                <div class="mt-4 flex items-start gap-2.5">
+                                    <span
+                                        class="mt-0.5 text-base"
+                                        aria-hidden="true"
+                                    >
+                                        ✅
+                                    </span>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-[#191c20]">
+                                            {goal.bn}
+                                        </h4>
+                                        <p class="mt-1 text-xs font-medium text-[#44474f]">
+                                            {goal.en}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Vision / Partnership Callout Banner -->
+            <section
+                id="partner"
+                class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-14 sm:px-6 lg:px-8"
+            >
+                <div class="rounded-[28px] bg-[#005ac1] p-7 text-white shadow-md sm:p-10 lg:p-12">
+                    <div class="max-w-3xl space-y-4">
+                        <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-white">
+                            SDG Partnership Vision
+                        </span>
+                        <p class="text-xl leading-relaxed font-semibold sm:text-2xl">
+                            SDG অংশীদারিত্বের মাধ্যমে আজকের শিশুরাই গড়বে আগামী
+                            দিনের সবুজ, সুস্থ, জ্ঞানভিত্তিক ও ন্যায়সঙ্গত সমাজ।
+                        </p>
+                        <p class="pt-1 text-base text-[#d8e2ff] sm:text-lg">
+                            🤝 আসুন, শিশুদের জন্য একটি টেকসই ভবিষ্যৎ নির্মাণে আমাদের
+                            সঙ্গে অংশীদার হোন।
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Card (M3 Elevated Surface) -->
+            <section
+                id="contact"
+                class="border-t border-[#e0e2ec] bg-white py-14 scroll-mt-20"
+            >
+                <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-8 space-y-2">
+                        <span class="text-xs font-semibold tracking-wider text-[#005ac1] uppercase">
+                            Get in Touch
+                        </span>
+                        <h3 class="text-2xl font-bold text-[#191c20] sm:text-3xl">
+                            যোগাযোগ:
+                        </h3>
+                    </div>
+
+                    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                        <!-- Address -->
+                        <div class="rounded-[24px] border border-[#e0e2ec] bg-[#f8f9ff] p-5">
+                            <div
+                                class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#d8e2ff] text-lg"
+                                aria-hidden="true"
+                            >
+                                📍
+                            </div>
+                            <p class="mt-4 text-xs font-semibold tracking-wide text-[#44474f] uppercase">
+                                ঠিকানা
+                            </p>
+                            <p class="mt-1 text-sm leading-relaxed font-semibold text-[#191c20]">
+                                {contact.address}
+                            </p>
+                        </div>
+
+                        <!-- Phone -->
+                        <a
+                            href={contact.phoneHref}
+                            class="group rounded-[24px] border border-[#e0e2ec] bg-[#f8f9ff] p-5 transition hover:border-[#005ac1]/50 hover:bg-[#eef3fc]"
+                        >
+                            <div
+                                class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#d8e2ff] text-lg"
+                                aria-hidden="true"
+                            >
+                                📞
+                            </div>
+                            <p class="mt-4 text-xs font-semibold tracking-wide text-[#44474f] uppercase">
+                                মোবাইল
+                            </p>
+                            <p class="mt-1 text-sm font-semibold text-[#005ac1] group-hover:underline">
+                                {contact.phoneDisplay}
+                            </p>
+                        </a>
+
+                        <!-- Email -->
+                        <a
+                            href={contact.emailHref}
+                            class="group rounded-[24px] border border-[#e0e2ec] bg-[#f8f9ff] p-5 transition hover:border-[#005ac1]/50 hover:bg-[#eef3fc]"
+                        >
+                            <div
+                                class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#d8e2ff] text-lg"
+                                aria-hidden="true"
+                            >
+                                ✉️
+                            </div>
+                            <p class="mt-4 text-xs font-semibold tracking-wide text-[#44474f] uppercase">
+                                ই-মেইল
+                            </p>
+                            <p class="mt-1 break-all text-sm font-semibold text-[#005ac1] group-hover:underline">
+                                {contact.email}
+                            </p>
+                        </a>
+
+                        <!-- Website / Social -->
+                        <div class="rounded-[24px] border border-[#e0e2ec] bg-[#f8f9ff] p-5">
+                            <div
+                                class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#d8e2ff] text-lg"
+                                aria-hidden="true"
+                            >
+                                🌐
+                            </div>
+                            <p class="mt-4 text-xs font-semibold tracking-wide text-[#44474f] uppercase">
+                                ওয়েবসাইট / সামাজিক মাধ্যম
+                            </p>
+                            <div class="mt-2 flex flex-wrap gap-2">
+                                {contact.socialLinks.map((link) => (
+                                    <a
+                                        href={link.href}
+                                        class="rounded-full border border-[#74777f]/50 bg-white px-3 py-1 text-xs font-medium text-[#191c20] transition hover:border-[#005ac1] hover:text-[#005ac1]"
+                                    >
+                                        {link.label}
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <style>
+            body {
+                font-family: "Hind Siliguri", "Roboto", system-ui, sans-serif;
+            }
+            .m3-surface {
+                background-color: #f8f9ff;
+                color: #191c20;
+            }
+        </style>
+        <Footer />
+    </body>
+</html>
